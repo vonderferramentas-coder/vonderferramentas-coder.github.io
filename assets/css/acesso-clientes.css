@@ -1,0 +1,143 @@
+/* =====================================================================
+   POPUP "Acesso clientes" (assets/js/acesso-clientes.js)
+   Abre ao clicar em "Acesso clientes" (barra do topo, menu do celular, rodapé e página de garantia).
+   ===================================================================== */
+
+/* os itens "Acesso clientes" eram marcados como indisponíveis: agora são clicáveis */
+[data-acesso-clientes] { cursor: pointer !important; opacity: 1 !important; pointer-events: auto !important; }
+[data-acesso-clientes]:hover { text-decoration: underline; }
+a[data-acesso-clientes]:hover, button[data-acesso-clientes]:hover { text-decoration: underline; }
+[data-acesso-clientes]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+html.acesso-aberto { overflow: hidden !important; scrollbar-gutter: stable; }
+html.acesso-aberto body { overflow: hidden !important; scrollbar-gutter: auto; }
+
+.acesso {
+  align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  box-sizing: border-box;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  opacity: 0;
+  overflow-y: auto;
+  padding: 24px;
+  position: fixed;
+  transition: opacity 0.25s ease;
+  z-index: 4000;
+}
+.acesso[hidden] { display: none; }
+.acesso.is-aberto { opacity: 1; }
+
+.acesso__caixa {
+  background: var(--cor-branco);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
+  margin: auto;
+  max-width: 820px;
+  padding: 48px 48px 44px;
+  position: relative;
+  transform: translateY(18px) scale(0.97);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 100%;
+}
+.acesso.is-aberto .acesso__caixa { transform: none; }
+
+.acesso__fechar {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  color: var(--cor-preto);
+  cursor: pointer;
+  display: flex;
+  height: 40px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  right: 28px;
+  top: 28px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  width: 40px;
+}
+.acesso__fechar:hover { background: #f1f1f1; transform: rotate(90deg); }
+.acesso__fechar:focus-visible { outline: 2px solid var(--cor-preto); outline-offset: 2px; }
+
+.acesso__titulo {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 45px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 6px;
+}
+.acesso__subtitulo {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-weight: 300;
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.acesso__opcoes {
+  display: grid;
+  gap: 0;
+  grid-template-columns: 1fr 1px 1fr;
+  margin-top: 28px;
+}
+.acesso__divisor { background: #b9b9b9; }
+.acesso__opcao {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px;
+  text-align: center;
+}
+.acesso__imagem { display: block; height: 150px; object-fit: contain; width: 100%; max-width: 300px; }
+.acesso__texto {
+  color: var(--cor-preto);
+  flex: 1;
+  font-family: var(--fonte);
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 28px 0 22px;
+  max-width: 235px;
+}
+.acesso__botao {
+  align-items: center;
+  background: var(--cor-amarelo);
+  border-radius: 100px;
+  box-sizing: border-box;
+  color: var(--cor-preto);
+  display: flex;
+  font-family: var(--fonte);
+  font-size: 18px;
+  font-weight: 700;
+  height: 48px;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  width: 184px;
+}
+.acesso__botao:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2); transform: translateY(-2px); }
+.acesso__botao:focus-visible { outline: 2px solid var(--cor-preto); outline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .acesso { padding: 16px; }
+  .acesso__caixa { padding: 32px 22px 28px; }
+  .acesso__fechar { right: 12px; top: 12px; }
+  .acesso__titulo { font-size: 34px; padding-right: 36px; }
+  .acesso__subtitulo { font-size: 18px; }
+  .acesso__opcoes { grid-template-columns: 1fr; margin-top: 20px; }
+  .acesso__divisor { height: 1px; margin: 24px 0; width: 100%; }
+  .acesso__opcao { padding: 0; }
+  .acesso__imagem { height: 120px; }
+  .acesso__texto { margin: 14px 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acesso, .acesso__caixa { transition-duration: 0.01s; }
+}

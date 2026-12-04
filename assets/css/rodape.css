@@ -1,0 +1,160 @@
+/* =====================================================================
+   RODAPÉ — colunas de links, contato, redes sociais e barra de direitos
+   ===================================================================== */
+.rodape {
+  position: relative;
+  width: 100%;
+  margin-top: -12px; /* sobe sobre a faixa cinza: os cantos arredondados mostram cinza, não branco */
+  overflow: hidden;
+  background: var(--cor-preto);
+  border-radius: 12px 12px 0 0;
+  color: var(--cor-branco);
+  font-family: var(--fonte);
+  font-weight: 300;
+}
+
+.rodape__principal {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 1143px;
+  min-height: 462px;
+  margin: 0 auto;
+  padding: 54px 70px 72px;
+}
+
+.rodape__logo { display: block; width: 168px; height: auto; margin: 0 auto 38px; }
+.rodape__logo-link { display: block; }
+
+.rodape__grade {
+  display: grid;
+  gap: 52px;
+  grid-template-columns: 1.25fr 1fr 1.25fr 1.15fr 0.75fr;
+}
+
+.rodape__titulo {
+  margin: 0 0 18px;
+  color: var(--cor-amarelo);
+  font-family: var(--fonte);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.rodape__links { display: flex; flex-direction: column; gap: 8px; }
+
+.rodape a,
+.rodape p {
+  margin: 0;
+  color: var(--cor-branco);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.rodape__links a:hover { text-decoration: underline; }
+.rodape a[aria-disabled] { cursor: default; }
+.rodape__links a[aria-disabled]:hover { text-decoration: none; }
+
+.rodape__contato { display: flex; flex-direction: column; gap: 12px; }
+.rodape__contato .rodape__titulo { margin-bottom: 2px; }
+.rodape__contato .rodape__titulo:nth-of-type(2) { margin-top: 12px; }
+
+.rodape__redes-grade { display: grid; gap: 10px 12px; grid-template-columns: 40px 40px; }
+.rodape__rede {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--cor-amarelo);
+}
+.rodape__rede img { display: block; width: 100%; height: 100%; }
+.rodape__rede:focus-visible { outline: 2px solid var(--cor-amarelo); outline-offset: 3px; }
+
+.rodape__ovd {
+  position: absolute;
+  right: 88px;
+  bottom: 0; /* base do bloco preto = divisa com a barra amarela; o translateY centraliza a logo nela */
+  transform: translateY(50%);
+  z-index: 2;
+  width: 114px;
+  height: auto;
+}
+
+.rodape__barra {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 58px;
+  background: var(--cor-amarelo);
+  color: var(--cor-preto);
+  text-align: center;
+}
+.rodape__barra p {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+@media (max-width: 1000px) {
+  .rodape__principal { padding: 48px 40px 80px; }
+  .rodape__grade { gap: 36px; grid-template-columns: repeat(3, 1fr); }
+  .rodape__ovd { right: 48px; }
+}
+@media (max-width: 760px) {
+  .rodape__principal { padding: 40px 24px 104px; }
+  .rodape__logo { width: 150px; margin-bottom: 32px; }
+  .rodape__grade { grid-template-columns: repeat(2, 1fr); }
+  .rodape__ovd { right: 24px; bottom: 0; width: 100px; }
+  .rodape__barra { height: 64px; padding: 0 20px; }
+  .rodape__barra p { font-size: 14px; }
+}
+@media (max-width: 560px) {
+  .rodape__grade { gap: 32px; grid-template-columns: 1fr; }
+  .rodape__principal { padding-bottom: 120px; }
+  .rodape__ovd { left: 24px; right: auto; }
+  .rodape__redes-grade { grid-template-columns: repeat(5, 40px); }
+}
+
+/* ---------- Celular (layout de 420px): grupos viram sanfonas e o logo OVD fica no meio ---------- */
+@media (max-width: 600px) {
+  .rodape__principal { padding: 64px 37px; min-height: 0; }
+  .rodape__logo { margin: 0 0 14px; width: 145px; }
+  .rodape__grade { display: flex; flex-direction: column; gap: 0; }
+  .rodape__coluna > .rodape__titulo:first-child {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 12px 0;
+    user-select: none;
+  }
+  .rodape__coluna > .rodape__titulo:first-child::after {
+    border-bottom: 2px solid var(--cor-amarelo);
+    border-right: 2px solid var(--cor-amarelo);
+    content: "";
+    height: 7px;
+    margin-top: -3px;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+    width: 7px;
+  }
+  .rodape__coluna.is-aberta > .rodape__titulo:first-child::after { margin-top: 3px; transform: rotate(-135deg); }
+  .rodape__coluna > .rodape__links { display: none; padding: 0 0 10px; }
+  .rodape__coluna.is-aberta > .rodape__links { display: flex; }
+  .rodape__contato { gap: 10px; padding-bottom: 6px; }
+  .rodape__redes { padding-top: 6px; }
+  .rodape__redes .rodape__titulo { margin-bottom: 12px; }
+  .rodape__redes-grade { gap: 14px; grid-template-columns: repeat(5, 46px); }
+  .rodape__rede { height: 46px; width: 46px; }
+  .rodape__ovd { bottom: -28px; left: 50%; right: auto; transform: translateX(-50%); width: 120px; }
+  .rodape__barra { align-items: flex-end; height: 85px; padding: 0 20px 18px; }
+}
+@media (max-width: 600px) {
+  .rodape__redes > .rodape__titulo:first-child { cursor: default; }
+  .rodape__redes > .rodape__titulo:first-child::after { display: none; }
+}

@@ -1,0 +1,123 @@
+/* =====================================================================
+   SPLASH — tela preta de abertura (logo, barra de progresso e slogan)
+   Some sozinha depois de ~2 s (assets/js/splash.js remove do HTML).
+   Só aparece na primeira visita da sessão (sessionStorage 'vonder-splash'); depois fica escondida desde o início (html.splash-visto).
+   ===================================================================== */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: var(--cor-preto);
+  animation: splash-saida 0.5s ease 1.55s forwards;
+}
+
+.splash__fundo {
+  position: absolute;
+  inset: -80px;
+  opacity: 0.04;
+  background-image: repeating-linear-gradient(45deg, var(--cor-amarelo) 0px, var(--cor-amarelo) 1px, transparent 1px, transparent 40px);
+  animation: splash-fundo 4s linear infinite;
+}
+
+.splash__conteudo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  animation: splash-conteudo-saida 0.45s ease 1.3s forwards;
+}
+
+.splash__logo-area { position: relative; display: flex; align-items: center; width: 220px; height: auto; }
+
+.splash__logo {
+  display: block;
+  width: 220px;
+  height: auto;
+  filter: brightness(0) invert(1);
+  animation: splash-revelar 1s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both;
+}
+
+.splash__brilho {
+  position: absolute;
+  top: 10%;
+  height: 80%;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--cor-amarelo);
+  box-shadow: 0 0 8px 2px rgba(246, 190, 0, 0.7);
+  animation:
+    splash-varrer 1s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both,
+    splash-pulsar 0.12s ease-in-out 0.15s 8;
+}
+
+.splash__brilho-ponto {
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cor-amarelo);
+  box-shadow: 0 0 6px 3px rgba(246, 190, 0, 0.9);
+}
+
+.splash__barra {
+  width: 220px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.12);
+  animation: splash-aparecer 0.4s ease 0.6s both;
+}
+
+.splash__barra-preenchimento {
+  height: 100%;
+  border-radius: 100px;
+  background: linear-gradient(90deg, var(--cor-amarelo) 0%, #ffd740 50%, var(--cor-amarelo) 100%);
+  background-size: 400px 100%;
+  animation:
+    splash-encher 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.5s both,
+    splash-brilho-barra 1.5s linear 0.5s infinite;
+}
+
+.splash__slogan {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.35);
+  font-family: var(--fonte);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  animation: splash-aparecer 0.5s ease 0.8s both;
+}
+
+.splash__ponto {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin: 0 10px;
+  border-radius: 50%;
+  background: var(--cor-amarelo);
+  vertical-align: middle;
+}
+
+@keyframes splash-saida { from { opacity: 1; } to { opacity: 0; pointer-events: none; } }
+@keyframes splash-conteudo-saida { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-24px); opacity: 0; } }
+@keyframes splash-fundo { from { transform: translate(0, 0); } to { transform: translate(80px, 80px); } }
+@keyframes splash-revelar { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0% 0 0); } }
+@keyframes splash-varrer { 0% { left: 0%; opacity: 1; } 88% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes splash-pulsar { 0%, 100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(0.7); opacity: 0.7; } }
+@keyframes splash-aparecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes splash-encher { 0% { width: 0%; } 60% { width: 80%; } 90% { width: 95%; } 100% { width: 100%; } }
+@keyframes splash-brilho-barra { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+
+/* sessão que já viu a abertura (a classe é posta no <html> por um script no <head> do index.html) */
+html.splash-visto .splash { display: none !important; }

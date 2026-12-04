@@ -1,0 +1,84 @@
+/* SUPORTE */
+.suporte__faixa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 64px;
+  justify-content: center;
+  width: 100%;
+}
+.suporte__cartao {
+  align-items: flex-start;
+  display: flex;
+  flex: 1 1 300px;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 340px;
+  min-width: 260px;
+}
+/* desktop/tablet: cartões de 286px (título, texto e botão ocupam essa largura), 24px entre os elementos e 96px entre os cartões */
+@media (min-width: 601px) {
+  .suporte__faixa { gap: 40px 96px; }
+  .suporte__cartao { flex: 0 0 286px; gap: 24px; max-width: 286px; min-width: 286px; width: 286px; }
+}
+.suporte__titulo {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 45px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0px;
+  line-height: 1.1;
+}
+@media (max-width: 600px) {
+  .suporte__titulo {
+    font-size: 34px;
+  }
+}
+.suporte__texto {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: 0px;
+  line-height: 1.4;
+  margin: 0px;
+}
+/* a linha em branco extra depois de "consumidores finais." existe só no celular */
+.suporte__quebra-movel { display: none; }
+@media (max-width: 600px) {
+  .suporte__quebra-movel { display: inline; }
+}
+.suporte__botao {
+  align-items: center;
+  background-color: var(--cor-preto);
+  border-radius: 100px;
+  color: var(--cor-amarelo);
+  cursor: pointer;
+  display: flex;
+  font-family: var(--fonte);
+  font-size: 20px;
+  font-weight: 700;
+  height: 48px;
+  justify-content: center;
+  margin-top: auto;
+  padding: 15px 24px;
+  text-align: center;
+  text-decoration: none;
+  width: 100%;
+  box-sizing: border-box;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.suporte__botao:hover {
+  transform: translateY(-2px);
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 6px 18px;
+}
+.suporte {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 24px;
+  width: 100%;
+  max-width: 1214px;
+  box-sizing: border-box;
+}
+

@@ -1,0 +1,91 @@
+/* =====================================================================
+   IDIOMA — menu da bandeira (PT / EN / ES) e tradução automática
+   Script: assets/js/idioma.js. Mesma identidade dos megamenus: vidro escuro (liquid glass).
+   ===================================================================== */
+
+/* botão da bandeira (barra do topo e menu lateral) */
+[data-idioma-sel] { cursor: pointer; }
+[data-idioma-sel]:focus, [data-idioma-sel]:focus-visible { outline: none; }
+
+/* ---------- Menu suspenso ----------
+   Igual ao menu de Acessibilidade: compacto, colado na barra preta, centralizado sob o botão, texto do tamanho do preheader. */
+.idioma-menu {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  padding: 8px 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0) 70%),
+    rgba(14, 14, 14, 0.66);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  opacity: 0;
+  transform: translateY(-8px);
+  transform-origin: top center;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.28s, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.38s;
+}
+.idioma-menu.is-aberto {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  visibility: visible;
+  transition: opacity 0.28s, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+/* colado embaixo da barra preta: topo reto */
+.idioma-menu--barra { border-top-left-radius: 0; border-top-right-radius: 0; border-top-color: transparent; }
+.idioma-menu--acima { transform: translateY(8px); transform-origin: bottom center; }
+.idioma-menu--acima.is-aberto { transform: none; }
+
+.idioma-menu__opcao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cor-amarelo);
+  font-family: var(--fonte);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.22s;
+}
+.idioma-menu .idioma-menu__opcao:focus,
+.idioma-menu .idioma-menu__opcao:focus-visible { outline: none; box-shadow: none; }
+.idioma-menu__opcao:hover,
+.idioma-menu__opcao:focus-visible { background: rgba(255, 255, 255, 0.12); }
+.idioma-menu__opcao[aria-current="true"] { background: rgba(246, 190, 0, 0.2); }
+.idioma-menu__bandeira {
+  flex: 0 0 auto;
+  width: 29px;
+  height: 22px;
+  border-radius: 3px;
+  display: block;
+}
+
+/* ---------- Esconde a barra e os balões do Google Tradutor ---------- */
+body > .skiptranslate,
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-tooltip,
+#google_translate_element { display: none !important; }
+body { top: 0 !important; position: static !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .idioma-menu, .idioma-menu.is-aberto { transition: none; }
+}

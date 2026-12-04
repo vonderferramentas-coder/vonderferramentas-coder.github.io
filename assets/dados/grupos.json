@@ -1,0 +1,21 @@
+[
+  {"idNivelArvore": 5011, "valor": "Abrasivos", "slug": "abrasivos"},
+  {"idNivelArvore": 5012, "valor": "Construção Civil", "slug": "construcao-civil"},
+  {"idNivelArvore": 5020, "valor": "Correias", "slug": "correias"},
+  {"idNivelArvore": 5017, "valor": "EPI", "slug": "epi"},
+  {"idNivelArvore": 5013, "valor": "Ferramentas Elétricas", "slug": "ferramentas-eletricas"},
+  {"idNivelArvore": 5010, "valor": "Ferramentas Manuais", "slug": "ferramentas-manuais"},
+  {"idNivelArvore": 5016, "valor": "Jardinagem", "slug": "jardinagem"},
+  {"idNivelArvore": 5026, "valor": "Mangueiras", "slug": "mangueiras"},
+  {"idNivelArvore": 5018, "valor": "Máquinas e Compressores", "slug": "maquinas-e-compressores"},
+  {"idNivelArvore": 5023, "valor": "Material Elétrico", "slug": "material-eletrico"},
+  {"idNivelArvore": 5019, "valor": "Medição e Teste", "slug": "medicao-e-teste"},
+  {"idNivelArvore": 5027, "valor": "Metais", "slug": "metais"},
+  {"idNivelArvore": 5014, "valor": "Movimentação de Materiais", "slug": "movimentacao-de-materiais"},
+  {"idNivelArvore": 5025, "valor": "Parafusos e Fixadores", "slug": "parafusos-e-fixadores"},
+  {"idNivelArvore": 5009, "valor": "Pintura", "slug": "pintura"},
+  {"idNivelArvore": 5015, "valor": "Químicos", "slug": "quimicos"},
+  {"idNivelArvore": 5021, "valor": "Rolamento", "slug": "rolamento"},
+  {"idNivelArvore": 5022, "valor": "Solda", "slug": "solda"},
+  {"idNivelArvore": 5024, "valor": "Usinagem e Corte", "slug": "usinagem-e-corte"}
+]

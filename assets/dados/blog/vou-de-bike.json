@@ -1,0 +1,86 @@
+{
+  "manual": true,
+  "slug": "vou-de-bike",
+  "titulo": "Vou de bike – mas antes do passeio, confira algumas dicas de manutenção da sua bicicleta",
+  "tituloCurto": "Vou de bike...",
+  "categoria": "#DicaVONDER",
+  "subtitulo": "Antes de sair para o passeio, confira algumas dicas essenciais de manutenção para garantir mais segurança, desempenho e tranquilidade no trajeto.",
+  "data": "2026-03-06",
+  "visualizacoes": 139,
+  "resumo": "Gosta de pedalar?! Antes do passeio, pense nisso… Nada melhor do que sair de bike para trabalhar, treinar ou simplesmente curtir o dia.",
+  "imagemCard": "/assets/blog/vou-de-bike/hero-lubrificante.png",
+  "hero": {
+    "src": "/assets/blog/vou-de-bike/hero-lubrificante.png",
+    "alt": "Spray VONDER Lub Plus sendo aplicado nas engrenagens do pedal de uma bicicleta",
+    "legenda": "Spray VONDER Lub Plus – 65 ml/40 g – VONDER PLUS sendo aplicado nas engrenagens do pedal de uma bicicleta"
+  },
+  "tags": ["Bicicleta", "Bike", "Blog", "Dicas", "Ferramentas", "Manutenção", "VONDER"],
+  "blocos": [
+    { "tipo": "p", "html": "Gosta de pedalar?! Antes do passeio, pense nisso…" },
+    { "tipo": "p", "html": "Nada melhor do que sair de bike para trabalhar, treinar ou simplesmente curtir o dia. Mas, antes de colocar o capacete e ganhar as ruas, vale lembrar: <strong>uma bicicleta bem cuidada é sinônimo de segurança, desempenho e tranquilidade.</strong>" },
+    { "tipo": "p", "html": "Pequenos cuidados de manutenção evitam imprevistos, aumentam a vida útil dos componentes e garantem uma pedalada muito mais agradável. Confira o checklist preparado pela VONDER, para garantir que sua bike esteja pronta para qualquer desafio." },
+    { "tipo": "p", "html": "Além disso, mantenha sempre seus acessórios carregados e funcionando corretamente." },
+    {
+      "tipo": "colunas",
+      "imagemLado": "direita",
+      "imagem": { "src": "/assets/blog/vou-de-bike/guidao.png", "alt": "Ciclista em movimento apoiando as mãos no guidão de uma bicicleta de estrada", "legenda": "Lubrificante em Spray VONDER Lub Plus – 65 ml/40 g – VONDER PLUS" },
+      "blocos": [
+        { "tipo": "h", "numero": 1, "texto": "Verifique freios e marchas" },
+        { "tipo": "ul", "itens": [
+          "Os freios são o principal item de segurança;",
+          "Teste o acionamento dos manetes;",
+          "Observe se as sapatas ou pastilhas estão alinhadas;",
+          "Certifique-se de que não há ruídos excessivos ou perda de eficiência;",
+          "Aproveite para conferir também o funcionamento das marchas, garantindo trocas suaves e precisas."
+        ] },
+        { "tipo": "h", "numero": 2, "texto": "Atenção à corrente e à transmissão" },
+        { "tipo": "ul", "itens": [
+          "Uma corrente seca ou suja prejudica o desempenho e pode causar desgaste prematuro;",
+          "Faça a limpeza periódica;",
+          "Aplique lubrificante específico;",
+          "Remova o excesso para evitar acúmulo de sujeira;",
+          "Um bom lubrificante reduz atrito, protege contra corrosão e melhora o rendimento da pedalada."
+        ] }
+      ]
+    },
+    {
+      "tipo": "colunas",
+      "imagemLado": "esquerda",
+      "imagem": { "src": "/assets/blog/vou-de-bike/ciclistas-corrida.png", "alt": "Ciclistas em alta velocidade durante uma corrida, em foto em preto e branco", "legenda": "Lubrificante em Spray VONDER Lub Plus – 65 ml/40 g – VONDER PLUS" },
+      "blocos": [
+        { "tipo": "h", "numero": 3, "texto": "Aperto geral dos componentes" },
+        { "tipo": "p", "html": "Antes de sair:" },
+        { "tipo": "ul", "itens": [
+          "Confira guidão e avanço;",
+          "Verifique o selim;",
+          "Cheque o aperto das rodas;",
+          "Pequenos ajustes evitam grandes dores de cabeça no meio do trajeto."
+        ] },
+        { "tipo": "h", "numero": 4, "texto": "Itens de segurança não são opcionais" },
+        { "tipo": "p", "html": "Seja para pedalar na cidade ou em trilhas, alguns itens são fundamentais:" },
+        { "tipo": "ul", "itens": [
+          "Lanterna dianteira;",
+          "Lanterna traseira;",
+          "Campainha;",
+          "Cadeado para proteção quando estacionar."
+        ] }
+      ]
+    },
+    { "tipo": "destaque", "titulo": "VOCÊ SABIA?", "html": "De acordo com estudos, o uso de <strong>lanternas</strong> e <strong>refletores</strong> nas bicicletas pode <strong>reduzir em até 50% o risco de acidentes</strong> à noite!" },
+    { "tipo": "p", "html": "Isso ocorre porque a visibilidade melhora significativamente, permitindo que motoristas e outros ciclistas percebam sua presença com antecedência, evitando colisões. Além disso, em muitas cidades, é obrigatório o uso de lanternas dianteira e traseira para garantir a segurança dos ciclistas no tráfego. Por isso, investir em acessórios de iluminação de qualidade é mais do que uma recomendação — é uma medida importante de proteção!" },
+    { "tipo": "imagem", "src": "/assets/blog/vou-de-bike/ciclista-noite.png", "alt": "Ciclista pedalando à noite em uma rua iluminada, com o ambiente urbano em movimento ao redor", "legenda": "Ciclista pedala em alta velocidade à noite em uma rua iluminada, com o ambiente urbano ao redor em movimento." },
+    { "tipo": "p", "html": "Confira alguns aliados essenciais para manter sua bike pronta para qualquer pedal com a qualidade VONDER:" },
+    { "tipo": "produtos", "itens": [
+      { "codigo": "3252954060", "titulo": "Cadeado para bicicleta 60 cm com segredo - VONDER", "texto": "Mais segurança na hora de estacionar. Sistema com segredo que dispensa chave e oferece praticidade no dia a dia.", "imagem": "https://ferramentasgerais.vteximg.com.br/arquivos/ids/981142/Cadeado-para-bicicleta-60-cm-com-segredo---NOVE54---3252954060---NOVE54.jpg", "url": "https://www.fg.com.br/cadeado-para-bicicleta-60-cm-com-segredo---nove54/p" },
+      { "codigo": "8075150280", "titulo": "Lanterna Dianteira para Bicicleta Recarregável – VONDER", "texto": "Iluminação potente para maior visibilidade noturna e segurança em ambientes com pouca luz." },
+      { "codigo": "3598282000", "titulo": "Bomba para encher pneus, portátil – VONDER", "texto": "Compacta e fácil de carregar, é ideal para levar na mochila ou em viagens - garantindo que você possa ajustar a pressão dos pneus em qualquer lugar." },
+      { "codigo": "8075065130", "titulo": "Lanterna traseira para bicicleta recarregável – VONDER", "texto": "Essencial para aumentar sua visibilidade para motoristas e outros ciclistas." },
+      { "codigo": "5165065040", "titulo": "Lubrificante em Spray VONDER Lub Plus – 65 ml/40 g – VONDER PLUS", "texto": "Ideal para proteger contra ferrugem, reduzir atrito e manter a corrente sempre pronta para rodar." },
+      { "codigo": "3598100100", "titulo": "Bomba de ar para encher pneus, com pedal – VONDER", "texto": "Alternativa prática e robusta para uso doméstico ou pequenos espaços, com acionamento por pedal que facilita o enchimento de pneus e outros equipamentos com mais estabilidade e menos esforço." }
+    ] },
+    { "tipo": "p", "html": "Se você quer saber mais sobre como garantir a segurança e o desempenho da sua bicicleta, confira o vídeo abaixo! Nele, mostramos de forma prática como fazer a manutenção essencial para ter uma pedalada mais segura e confortável, além de dicas sobre os melhores acessórios para complementar sua experiência. Não perca a oportunidade de aprender como cuidar da sua bike de maneira simples e eficaz!" },
+    { "tipo": "video", "src": "/assets/blog/vou-de-bike/bolsa-selim.png", "alt": "Bolsa de ciclismo da VONDER presa ao selim de uma bicicleta", "legenda": "Bolsa de ciclismo da VONDER presa ao selim de uma bicicleta", "yt": "" },
+    { "tipo": "p", "html": "Com estas dicas simples e rápidas de manutenção preventiva, sua experiência no pedal será muito mais segura e confortável. Todos os produtos mencionados estão no catálogo completo da VONDER, seja para uso pessoal ou profissional. Se você está buscando desempenho, segurança e tranquilidade, os acessórios certos fazem toda a diferença." },
+    { "tipo": "p", "html": "<strong>Agora sim: você vai de bike!</strong>" }
+  ]
+}

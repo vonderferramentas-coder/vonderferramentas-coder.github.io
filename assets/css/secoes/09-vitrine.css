@@ -1,0 +1,69 @@
+/* VITRINE */
+.vitrine__card {
+  display: block;
+  cursor: pointer;
+  position: relative;
+  width: 100%;
+  border-radius: var(--raio-card);  /* o card recorta a imagem e o hover: o canto é sempre arredondado, venha a arte arredondada ou não */
+  overflow: hidden;
+}
+.vitrine__card .vitrine__sobreposicao {
+  position: absolute;
+  inset: 0px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+.vitrine__card:hover .vitrine__sobreposicao,
+.vitrine__card.is-alt .vitrine__sobreposicao {  /* is-alt: no celular o carrosseis.js troca sozinho para a imagem 2 */
+  opacity: 1;
+}
+/* desktop: cada card tem 1244 × 400 px (a largura é a mesma do miolo da página, alinhado com o título).
+   Em telas menores que 1292px, encolhe para caber com 24px de margem. */
+@media (min-width: 601px) {
+  .vitrine__slide { width: min(1244px, calc(100vw - 48px)); }
+  .vitrine__card { height: 400px; }  /* módulo de 1244 × 400: a arte (2,5:1) é recortada em cima e embaixo, centralizada */
+  .home .vitrine__card .vitrine__imagem { height: 400px; object-fit: cover; }
+  main.home .vitrine__swiper { margin-top: -40px; }  /* título → carrossel = 24px (64 de gap da seção - 40) */
+}
+@media (prefers-reduced-motion: reduce) {
+  .vitrine__card .vitrine__sobreposicao {
+    transition: opacity 0.3s;
+  }
+}
+
+.home .vitrine__cabecalho {
+  width: 100%;
+  max-width: 1292px;
+  padding: 0px 24px;
+  box-sizing: border-box;
+}
+.home .vitrine__titulo {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 45px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0px;
+  line-height: normal;
+  text-align: left;
+}
+@media (max-width: 600px) {
+  .home .vitrine__titulo {
+    font-size: 32px;
+  }
+}
+.home .vitrine__imagem {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.home .vitrine__swiper {
+  width: 100%;
+  margin: 0px;
+}

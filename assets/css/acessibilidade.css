@@ -1,0 +1,104 @@
+/* =====================================================================
+   ACESSIBILIDADE — menu do topo (Alto contraste, Aumentar fonte, Diminuir fonte)
+   Script: assets/js/acessibilidade.js. Mesma identidade dos megamenus: vidro escuro (liquid glass).
+   ===================================================================== */
+
+[data-acess-sel] { cursor: pointer; }
+[data-acess-sel]:focus, [data-acess-sel]:focus-visible { outline: none; }
+
+/* ---------- Menu suspenso ----------
+   Compacto, como no protótipo: só as 3 opções, texto do tamanho do preheader, colado na barra preta e centralizado sob o botão. */
+.acess-menu {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  padding: 8px 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0) 70%),
+    rgba(14, 14, 14, 0.66);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  opacity: 0;
+  transform: translateY(-8px);
+  transform-origin: top center;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.28s, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.38s;
+}
+.acess-menu.is-aberto {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  visibility: visible;
+  transition: opacity 0.28s, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+/* colado embaixo da barra preta: topo reto */
+.acess-menu--barra { border-top-left-radius: 0; border-top-right-radius: 0; border-top-color: transparent; }
+.acess-menu--acima { transform: translateY(8px); transform-origin: bottom center; }
+.acess-menu--acima.is-aberto { transform: none; }
+
+.acess-menu__opcao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cor-amarelo);
+  font-family: var(--fonte);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.22s;
+}
+.acess-menu .acess-menu__opcao:focus,
+.acess-menu .acess-menu__opcao:focus-visible { outline: none; box-shadow: none; }
+.acess-menu__opcao:hover,
+.acess-menu__opcao:focus-visible { background: rgba(255, 255, 255, 0.12); }
+.acess-menu__opcao[aria-pressed="true"] { background: rgba(246, 190, 0, 0.2); }
+.acess-menu__opcao[aria-disabled="true"] { opacity: 0.4; cursor: default; }
+.acess-menu__opcao[aria-disabled="true"]:hover { background: transparent; }
+.acess-menu__icone { flex: 0 0 auto; width: 22px; height: 22px; display: block; }
+
+/* ---------- Alto contraste ----------
+   Fundo preto, texto branco e links/botões em amarelo. O cabeçalho (amarelo com preto) e as imagens ficam como estão;
+   imagens ganham fundo branco para que logos e ícones pretos não sumam. */
+html.ac-alto-contraste,
+html.ac-alto-contraste body { background: #000 !important; }
+html.ac-alto-contraste body *:not(img):not(video):not(canvas):not(iframe):not(svg):not(svg *):not(header):not(header *):not(.gaveta):not(.gaveta *):not(.acess-menu):not(.acess-menu *):not(.idioma-menu):not(.idioma-menu *) {
+  background-color: #000 !important;
+  color: #fff !important;
+  border-color: #fff !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html.ac-alto-contraste body a:not(header a):not(.gaveta a):not(.acess-menu a),
+html.ac-alto-contraste body a:not(header a):not(.gaveta a) *,
+html.ac-alto-contraste body button:not(header button):not(.gaveta button):not(.acess-menu button),
+html.ac-alto-contraste body button:not(header button):not(.gaveta button) *,
+html.ac-alto-contraste body [role="button"]:not(header [role="button"]):not(.gaveta [role="button"]),
+html.ac-alto-contraste body [role="button"]:not(header [role="button"]):not(.gaveta [role="button"]) * {
+  color: var(--cor-amarelo) !important;
+  -webkit-text-fill-color: var(--cor-amarelo) !important;
+}
+html.ac-alto-contraste body img:not(header img):not(.gaveta img):not(.acess-menu img) { background-color: #fff !important; }
+html.ac-alto-contraste body input,
+html.ac-alto-contraste body select,
+html.ac-alto-contraste body textarea { border: 2px solid #fff !important; }
+html.ac-alto-contraste body *:focus-visible { outline: 3px solid var(--cor-amarelo) !important; outline-offset: 2px !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .acess-menu, .acess-menu.is-aberto { transition: none; }
+}

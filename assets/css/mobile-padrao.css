@@ -1,0 +1,77 @@
+/* =====================================================================
+   PADRÃO DO CELULAR (telas de até 600px) — vale para todas as páginas
+   Os papéis (data-m="...") são marcados por assets/js/mobile-padrao.js.
+   Para mudar um tamanho em todo o site no celular, mude só a variável abaixo.
+
+     h1      título da página (banner)            32px
+     h2      título de seção                      28px
+     h3      subtítulo / título de bloco grande   22px
+     h4      título de item, card, sanfona        18px
+     texto   texto corrido                        16px
+     pequeno legendas, códigos, rótulos           14px
+     botão   altura 48px · texto 18px
+     seta    carrossel: círculo de 36px (já ajustado em 99-mobile.css; não passa pelo script)
+     laterais da página 24px · entre seções 48px
+   ===================================================================== */
+:root {
+  --m-h1: 32px;
+  --m-h2: 28px;
+  --m-h3: 22px;
+  --m-h4: 18px;
+  --m-texto: 16px;
+  --m-pequeno: 14px;
+  --m-botao-altura: 48px;
+  --m-botao-fonte: 18px;
+  --m-lateral: 24px;
+  --m-secao: 48px;
+}
+
+@media (max-width: 600px) {
+  [data-m="h1"] { font-size: var(--m-h1) !important; line-height: 1.1 !important; }
+  [data-m="h2"] { font-size: var(--m-h2) !important; line-height: 1.15 !important; }
+  [data-m="h3"] { font-size: var(--m-h3) !important; line-height: 1.2 !important; }
+  [data-m="h4"] { font-size: var(--m-h4) !important; line-height: 1.25 !important; }
+  [data-m="texto"] { font-size: var(--m-texto) !important; line-height: 1.5 !important; }
+  [data-m="pequeno"] { font-size: var(--m-pequeno) !important; line-height: 1.4 !important; }
+
+  [data-m="botao"] {
+    box-sizing: border-box !important;
+    height: var(--m-botao-altura) !important;
+    min-height: var(--m-botao-altura) !important;
+  }
+  [data-m="botao"], [data-m="botao"] * {
+    font-size: var(--m-botao-fonte) !important;
+    line-height: 1.2 !important;
+  }
+}
+
+/* Home: títulos de seção com 32px no celular (subtítulos com 18px, mais abaixo) */
+@media (max-width: 600px) {
+  .selecao__titulo,
+  .lancamentos__titulo,
+  .vitrine__titulo,
+  .blog__titulo,
+  .redes__titulo,
+  .produto-destaque__titulo,
+  .destaque-lavadora__titulo,
+  .categorias__titulo-texto { font-size: 32px !important; line-height: 1.15 !important; }
+}
+
+/* Home: títulos dos 3 cartões de suporte com 24px (o padrão h3 daria 22px) */
+@media (max-width: 600px) {
+  .suporte__titulo { font-size: 24px !important; line-height: 1.15 !important; }
+}
+
+/* Home: subtítulos de 18px e nome do card de categoria maior (o padrão acima marcaria como texto de 16px) */
+@media (max-width: 600px) {
+  .categorias__descricao,
+  .selecao__descricao,
+  .destaque-lavadora__texto,
+  .produto-destaque__descricao { font-size: 18px !important; line-height: 1.3 !important; }
+  .categorias__card-nome { font-size: 24px !important; line-height: 1.2 !important; }
+}
+
+/* texto justificado fica alinhado à esquerda no celular */
+@media (max-width: 600px) {
+  [data-mj] { text-align: left !important; }
+}

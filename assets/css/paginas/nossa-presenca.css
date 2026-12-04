@@ -1,0 +1,286 @@
+/* =====================================================================
+   NOSSA PRESENÇA
+   Reaproveita o topo (.dif-topo), o "Ainda tem dúvidas?" (.dif-ajuda) e o contêiner de nossos-diferenciais.css.
+   Aqui ficam só as partes novas: texto, mapa + lista de sedes (np-*) e a seção da frota.
+   Medidas do protótipo (1440 px): mapa 740 px à esquerda, lista de 480 px à direita, itens de 76 px com 20 px de espaço.
+   ===================================================================== */
+
+.np { gap: 72px; }
+
+/* ---------- Topo: foto própria ---------- */
+.np-topo {
+  min-height: 564px;
+  margin-top: -20px; /* sobe por baixo dos cantos arredondados do menu amarelo (ver .diferenciais em nossos-diferenciais.css) */
+  padding: 80px 0 56px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.25) 38%, rgba(0, 0, 0, 0) 62%),
+    url("/assets/nossa-presenca/hero.jpg") 50% 50% / cover;
+  border-radius: 0 0 20px 20px;
+}
+.np-topo .dif-topo__conteiner { gap: 60px; }
+.np-topo .dif-topo__texto { max-width: 410px; }
+
+/* ---------- Texto corrido ---------- */
+.np-intro { display: flex; flex-direction: column; gap: 28px; }
+.np-texto {
+  margin: 0;
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1.17;
+}
+.np-texto strong { font-family: var(--fonte); font-weight: 700; }
+
+/* ---------- Sedes: mapa + lista ---------- */
+.np-sedes { display: flex; flex-direction: column; gap: 28px; }
+.np-sedes__titulo { margin: 0; }
+.np-sedes__grade {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 740px) minmax(380px, 480px);
+  justify-content: space-between;
+  align-items: start;
+  gap: 8px;
+}
+
+/* mapa */
+.np-sedes__mapa { min-width: 0; }
+.np-mapa { display: block; width: 100%; height: auto; overflow: visible; }
+.np-mapa__fundo { fill: #e6e6e2; stroke: var(--cor-branco); stroke-width: 1.1; }
+.np-mapa__estado {
+  fill: #ffd100;
+  stroke: var(--cor-branco);
+  stroke-width: 1.1;
+  cursor: pointer;
+  outline: none;
+  transition: fill 0.25s;
+}
+.np-mapa__estado:hover,
+.np-mapa__estado:focus-visible,
+.np-mapa__estado.is-hover { fill: #f0b800; }
+.np-mapa__estado.is-ativo { fill: #111111; }
+.np-mapa__ponto {
+  fill: #111111;
+  stroke: var(--cor-branco);
+  stroke-width: 1.6;
+  pointer-events: none;
+  transition: fill 0.25s, stroke 0.25s;
+}
+.np-mapa__ponto.is-ativo { fill: var(--cor-branco); stroke: #111111; stroke-width: 1.4; }
+
+/* linha que liga o ponto do mapa ao cartão (só no desktop) */
+.np-linha {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.np-linha.is-visivel { opacity: 1; }
+.np-linha__traco { fill: none; stroke: #111111; stroke-width: 1; }
+.np-linha__ponta { fill: #111111; }
+
+/* lista: uma "janela" de 800 px; o item aberto vira cartão e a lista rola para ele aparecer */
+.np-lista {
+  position: relative;
+  min-width: 0;
+  height: 800px;
+  overflow: hidden;
+  transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.np-lista__trilho {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.np-sede {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  background: var(--cor-cinza-cartao);
+  border-radius: 28px;
+  transition: opacity 0.4s;
+}
+.np-lista.tem-aberta .np-sede:not(.is-aberta) { opacity: 0.3; }
+.np-lista.tem-aberta .np-sede:not(.is-aberta):hover,
+.np-lista.tem-aberta .np-sede.is-hover:not(.is-aberta) { opacity: 0.55; }
+/* hover ligado ao mapa: o cartão acende levemente quando o estado recebe o mouse (e vice-versa) */
+.np-sede.is-hover:not(.is-aberta) { background: #eaeaea; }
+
+.np-sede__topo { position: relative; display: flex; align-items: center; height: 76px; transition: height 0.4s; }
+.np-sede.is-aberta .np-sede__topo { height: 96px; }
+.np-sede__botao {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex: 1 1 auto;
+  height: 100%;
+  margin: 0;
+  padding: 0 37px;
+  border: 0;
+  background: transparent;
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  text-align: left;
+  cursor: pointer;
+}
+.np-sede__botao:focus, .np-sede__botao:focus-visible { outline: none; }
+.np-sede__botao:focus-visible .np-sede__nome { text-decoration: underline; text-underline-offset: 6px; }
+.np-sede__pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--cor-amarelo);
+}
+.np-sede__pin svg { width: 20px; height: 20px; fill: #3e3e3e; }
+.np-sede__nome {
+  font-family: var(--fonte);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.np-sede__fechar {
+  position: absolute;
+  top: 50%;
+  right: 28px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cor-preto);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.np-sede__fechar:focus, .np-sede__fechar:focus-visible { outline: none; }
+.np-sede__fechar:hover, .np-sede__fechar:focus-visible { background: rgba(0, 0, 0, 0.08); }
+.np-sede__fechar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.np-sede.is-aberta .np-sede__fechar { display: inline-flex; }
+
+/* corpo do cartão */
+.np-sede__corpo {
+  max-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.55s;
+}
+.np-sede.is-aberta .np-sede__corpo { visibility: visible; transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s; }
+.np-sede__conteudo { display: flex; flex-direction: column; gap: 28px; padding: 7px 37px 31px; }
+
+.np-bloco { display: flex; flex-direction: column; }
+.np-bloco__foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 413 / 120;
+  object-fit: cover;
+  border-radius: 15px;
+  background: #e4e4e4;
+}
+.np-bloco__foto--vazia { display: flex; align-items: center; justify-content: center; }
+.np-bloco__foto--vazia svg { width: 44px; height: 44px; fill: rgba(0, 0, 0, 0.18); }
+.np-bloco__titulo {
+  margin: 30px 0 0;
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.np-bloco__cidade {
+  margin: 12px 0 0;
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.np-bloco__texto {
+  margin: 12px 0 0;
+  color: #3e3e3e;
+  font-family: var(--fonte);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.38;
+  text-align: justify;
+}
+
+/* ---------- Maior cobertura (faixa cinza + caminhão) ---------- */
+.np-cobertura { width: 100%; margin-top: 16px; background: var(--cor-cinza-cartao); }
+.np-cobertura__texto { display: flex; flex-direction: column; gap: 28px; margin: 0 auto; padding-top: 96px; padding-bottom: 36px; }
+.np-cobertura__texto .dif-titulo { margin-bottom: 4px; }
+/* o cinza termina no meio da foto: os cantos de cima mostram cinza e os de baixo, branco */
+.np-cobertura__faixa { background: linear-gradient(to bottom, var(--cor-cinza-cartao) 0, var(--cor-cinza-cartao) 56%, var(--cor-branco) 56%); }
+.np-cobertura__caminhao { display: block; width: 100%; height: auto; }
+
+/* ---------- Tablet e celular (até 1100 px): mapa em cima, lista em sanfona embaixo ---------- */
+@media (max-width: 1100px) {
+  .np-sedes__grade { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .np-sedes__mapa { max-width: 560px; margin: 0 auto; width: 100%; }
+  .np-linha { display: none; }
+  .np-lista { height: auto !important; overflow: visible; }
+  .np-lista__trilho { transform: none !important; }
+  .np-lista.tem-aberta .np-sede:not(.is-aberta) { opacity: 1; }
+  .np-sede { scroll-margin-top: 24px; }
+}
+
+/* Ainda tem dúvidas?: foto em cima do quadro cinza */
+@media (max-width: 1000px) {
+  .np .dif-ajuda { flex-direction: column-reverse; }
+  /* o quadro cinza sobe e fica atrás da foto das ferramentas */
+  .np .dif-ajuda__imagem-area { z-index: 1; margin-bottom: -90px; }
+  .np .dif-ajuda__imagem { mix-blend-mode: multiply; } /* o fundo branco da foto some sobre o cinza */
+  .np .dif-ajuda__texto { padding-top: 110px; }
+}
+
+@media (max-width: 900px) {
+  .np { gap: 56px; }
+  .np-topo { min-height: 440px; padding: 60px 0 40px; margin-top: -20px; background:
+    linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.65) 50%, rgba(0,0,0,0) 85%),
+    url("/assets/nossa-presenca/hero.jpg") 79% 50% / cover; }
+  .np-topo .dif-topo__texto { max-width: 66%; }
+  .np-topo .dif-topo__titulo { font-size: 46px; }
+  .np-topo .dif-topo__descricao { font-size: 20px; line-height: 1.4; }
+  .np-topo .dif-topo__conteiner { gap: 40px; }
+  .np-texto { font-size: 17px; line-height: 1.3; }
+  .np-cobertura__texto { padding-top: 56px; }
+}
+
+@media (max-width: 600px) {
+  .np-sede { border-radius: 22px; }
+  .np-sede__topo { height: 64px; }
+  .np-sede.is-aberta .np-sede__topo { height: 76px; }
+  .np-sede__botao { gap: 16px; padding: 0 20px; }
+  .np-sede__pin { width: 34px; height: 34px; }
+  .np-sede__pin svg { width: 17px; height: 17px; }
+  .np-sede__nome { font-size: 19px; }
+  .np-sede__fechar { right: 14px; }
+  .np-sede__conteudo { padding: 4px 20px 24px; gap: 24px; }
+  .np-bloco__titulo { font-size: 19px; margin-top: 22px; }
+  .np-bloco__texto { font-size: 15px; text-align: left; }
+  .np-cobertura__texto { padding-top: 40px; padding-bottom: 24px; gap: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .np-lista, .np-lista__trilho, .np-sede, .np-sede__corpo, .np-sede__topo, .np-linha, .np-mapa__estado { transition: none; }
+}

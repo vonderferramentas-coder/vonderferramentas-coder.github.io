@@ -1,0 +1,150 @@
+/* ALERTA */
+.alerta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.alerta__botao {
+  width: 100%;
+  border-width: medium;
+  border-style: none;
+  border-color: currentcolor;
+  border-image: none;
+  background-color: var(--cor-cinza-cartao);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px 24px 14px;
+  box-sizing: border-box;
+  font: inherit;
+}
+@media (max-width: 600px) {
+  .alerta__botao {
+    gap: 10px;
+    padding: 34px 16px 10px;
+  }
+}
+.alerta__resumo {
+  align-items: center;
+  display: inline-flex;
+  gap: 10px;
+  justify-content: center;
+}
+@media (max-width: 600px) {
+  .alerta__resumo {
+    flex-wrap: nowrap;
+    gap: 0 6px;
+  }
+}
+.alerta__icone {
+  aspect-ratio: 1.2 / 1;
+  height: 44px;
+  width: 53px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+@media (max-width: 600px) {
+  .alerta__icone {
+    height: 34px;
+    width: 41px;
+  }
+}
+.alerta__titulo {
+  color: rgb(62, 62, 62);
+  font-family: var(--fonte);
+  font-size: 25px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0px;
+  line-height: normal;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .alerta__titulo {
+    font-size: 3.6vw;
+  }
+}
+.alerta__subtitulo {
+  color: rgb(62, 62, 62);
+  font-family: var(--fonte);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0px;
+  line-height: normal;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .alerta__subtitulo {
+    font-size: clamp(12px, 3.3vw, 15px);
+    white-space: nowrap;
+  }
+}
+.alerta__seta {
+  flex-shrink: 0;
+  transition: transform 0.35s;
+  transform: rotate(0deg);
+}
+.alerta__painel {
+  width: 100%;
+  overflow: hidden;
+  max-height: 0px;
+  transition: max-height 0.45s;
+}
+.alerta__texto {
+  background-color: var(--cor-cinza-cartao);
+  box-sizing: border-box;
+  color: rgb(62, 62, 62);
+  padding: 34px max(24px, 50% - 620px) 46px;
+  text-align: center;
+  width: 100%;
+}
+.alerta__texto p {
+  font-family: var(--fonte);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+  margin: 0px auto 24px;
+  max-width: 1180px;
+}
+.alerta__texto p:last-child {
+  margin-bottom: 0px;
+}
+.alerta__texto strong {
+  font-family: var(--fonte);
+  font-style: italic;
+  font-weight: 700;
+}
+@media (max-width: 900px) {
+  .alerta__texto {
+    padding: 30px 32px 38px;
+  }
+  .alerta__texto p {
+    font-size: 20px;
+  }
+}
+@media (max-width: 600px) {
+  .alerta__texto {
+    padding: 16px 16px 32px;
+  }
+  .alerta__texto p {
+    font-size: 14px;
+    line-height: 1.35;
+    margin-bottom: 18px;
+  }
+}
+
+
+/* Estado aberto (alerta.js adiciona .is-aberta) */
+.alerta.is-aberta .alerta__seta { transform: rotate(180deg); }
+.alerta.is-aberta .alerta__painel { max-height: 1000px; }
+
+/* Faixa de alerta colada ao banner: cancela o espaço (gap) logo abaixo dela */
+.alerta { margin-bottom: -48px; }  /* cancela o gap de 48px do .home: o banner fica colado no alerta */
+@media (min-width: 601px) {
+  .alerta { margin-bottom: -64px; }  /* desktop: cancela o gap de 64px */
+}

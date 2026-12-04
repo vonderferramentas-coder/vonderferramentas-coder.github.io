@@ -1,0 +1,77 @@
+/* =====================================================================
+   FALE CONOSCO (fale-conosco.html)
+   Cabeçalho, newsletter e rodapé usam os mesmos arquivos da Home.
+   Medidas copiadas da versão em React (DESIGN.md); sem valores novos.
+   ===================================================================== */
+.fale {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 0 max(24px, calc((100% - 1244px) / 2));
+  width: 100%;
+}
+.fale__trilha { align-self: flex-start; color: var(--cor-preto); font-family: var(--fonte); font-size: 18px; font-weight: 300; margin: 0; padding: 20px 10px; }
+.fale__trilha a { color: inherit; text-decoration: none; }
+.fale__trilha a:hover { text-decoration: underline; }
+.fale__trilha span { font-weight: 700; }
+
+.fale__linha { align-items: center; display: flex; margin-bottom: 80px; width: 100%; }
+
+/* ---- cartão amarelo ---- */
+.fale__destaque { background-color: var(--cor-amarelo); border-radius: 16px; box-sizing: border-box; display: flex; flex: 0 0 44%; flex-direction: column; gap: 25px; padding: 56px 75px 0 60px; position: relative; z-index: 1; }
+.fale__titulo { color: var(--cor-preto); font-family: var(--fonte); font-size: 45px; font-style: italic; font-weight: 700; line-height: normal; margin: 0; padding-right: 50px; }
+.fale__texto { color: var(--cor-preto); font-family: var(--fonte); font-size: 20px; font-style: italic; font-weight: 400; line-height: 1.5; margin: 0; max-width: 400px; padding-right: 50px; }
+.fale__texto strong { font-weight: 700; }
+.fale__imagem { background: url("/assets/fale-conosco/destaque.png") center bottom / contain no-repeat; height: 500px; margin-top: auto; width: 100%; }
+
+/* ---- formulário preto ---- */
+.fale__formulario { align-items: flex-end; background-color: var(--cor-preto); border-radius: 16px; box-shadow: -8px 0 32px rgba(0, 0, 0, 0.35); box-sizing: border-box; display: flex; flex: 0 0 60%; flex-direction: column; gap: 20px; margin-left: -4%; padding: 48px 44px; position: relative; z-index: 2; }
+.fale__formulario-titulo { align-self: flex-start; color: var(--cor-branco); font-family: var(--fonte); font-size: 24px; font-weight: 700; line-height: normal; margin: 0; }
+.fale__form { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+.fale__form input, .fale__form textarea { background-color: var(--cor-branco); border: 0; border-radius: 15px; box-sizing: border-box; color: #3e3e3e; font-family: var(--fonte); font-size: 18px; font-weight: 300; outline: none; transition: box-shadow 0.2s ease; width: 100%; }
+.fale__form input { height: 58px; padding: 0 24px; }
+.fale__form textarea { min-height: 160px; padding: 18px 24px; resize: vertical; }
+.fale__form input::placeholder, .fale__form textarea::placeholder { color: #3e3e3e; }
+.fale__form input:focus, .fale__form textarea:focus { box-shadow: 0 0 0 2px var(--cor-amarelo); }
+
+/* "Não sou um robô": imitação visual do reCAPTCHA, igual à versão anterior (não valida nada) */
+.fale__captcha-linha { display: flex; justify-content: flex-end; width: 100%; }
+.fale__captcha { align-items: center; background-color: #f9f9f9; border: 1px solid #d3d3d3; border-radius: 3px; box-shadow: 0 0 4px 1px rgba(0, 0, 0, 0.08); box-sizing: border-box; display: flex; gap: 12px; height: 74px; max-width: 100%; padding: 0 14px 0 12px; width: 302px; }
+.fale__captcha-caixa { align-items: center; background-color: var(--cor-branco); border: 2px solid #c1c1c1; border-radius: 2px; cursor: pointer; display: flex; flex-shrink: 0; height: 28px; justify-content: center; padding: 0; transition: border-color 0.2s ease; width: 28px; }
+.fale__captcha-caixa svg { opacity: 0; transition: opacity 0.2s ease; }
+.fale__captcha-caixa[aria-pressed="true"] { border-color: #1a73e8; }
+.fale__captcha-caixa[aria-pressed="true"] svg { opacity: 1; }
+.fale__captcha-texto { color: #202124; flex: 1; font-family: var(--fonte); font-size: 14px; line-height: 1.2; }
+.fale__captcha-marca { align-items: center; display: flex; flex-direction: column; flex-shrink: 0; gap: 2px; }
+.fale__captcha-marca img { height: 32px; width: 32px; }
+.fale__captcha-marca span:nth-of-type(1) { color: #555555; font-family: var(--fonte); font-size: 10px; line-height: 1; }
+.fale__captcha-marca span:nth-of-type(2) { color: #9aa0a6; font-family: var(--fonte); font-size: 8px; line-height: 1; }
+
+.fale__enviar { align-items: center; display: flex; gap: 16px; justify-content: flex-end; }
+.fale__botao { background-color: var(--cor-amarelo); border: 0; border-radius: 100px; color: var(--cor-preto); cursor: pointer; font-family: var(--fonte); font-size: 20px; font-weight: 700; height: 58px; transition: transform 0.25s ease, box-shadow 0.25s ease; width: 300px; }
+.fale__botao:hover { box-shadow: 0 6px 18px rgba(246, 190, 0, 0.4); transform: translateY(-2px); }
+
+@media (max-width: 1200px) {
+  .fale__destaque { align-items: center; gap: 32px; justify-content: center; padding: 48px 40px 0; text-align: center; }
+  .fale__texto { max-width: 100%; }
+  .fale__formulario { padding: 40px 32px; }
+}
+@media (max-width: 900px) {
+  .fale__linha { flex-direction: column; margin-bottom: 48px; }
+  .fale__destaque { border-radius: 16px 16px 0 0; flex: none; gap: 28px; padding: 40px 32px; width: 100%; }
+  .fale__formulario { align-items: stretch; border-radius: 0 0 16px 16px; box-shadow: none; flex: none; margin-left: 0; margin-top: -16px; padding: 36px 32px; width: 100%; }
+}
+@media (max-width: 600px) {
+  .fale__trilha { font-size: 14px; padding: 16px 0; }
+  .fale__destaque { gap: 24px; padding: 32px 24px; }
+  .fale__titulo { font-size: 32px; }
+  .fale__texto { font-size: 16px; }
+  .fale__imagem { display: none; }
+  .fale__formulario { padding: 28px 20px; }
+  .fale__form input { font-size: 16px; height: 50px; padding: 0 18px; }
+  .fale__form textarea { font-size: 16px; min-height: 130px; padding: 14px 18px; }
+  .fale__captcha-linha { justify-content: center; }
+  .fale__enviar { justify-content: center; }
+  .fale__botao { font-size: 18px; height: 52px; width: 100%; }
+}

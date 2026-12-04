@@ -1,0 +1,45 @@
+<svg width="500" height="250" viewBox="0 0 500 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="250" cy="130" rx="150" ry="100" fill="#E9E9E9"/>
+  <ellipse cx="190" cy="165" rx="52" ry="18" fill="#D2D2D2" opacity=".6"/>
+  <!-- boleto -->
+  <g>
+    <rect x="274" y="48" width="108" height="130" rx="3" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="2"/>
+    <rect x="270" y="40" width="112" height="9" fill="#6D6D6D"/>
+    <rect x="270" y="40" width="9" height="86" fill="#9B9B9B"/>
+    <text x="306" y="83" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#7B7B7B">BOLETO</text>
+    <rect x="290" y="96" width="82" height="3" fill="#B5B5B5"/>
+    <rect x="290" y="108" width="82" height="3" fill="#B5B5B5"/>
+    <rect x="290" y="120" width="82" height="3" fill="#B5B5B5"/>
+    <rect x="316" y="136" width="56" height="3" fill="#B5B5B5"/>
+    <rect x="316" y="146" width="56" height="3" fill="#B5B5B5"/>
+    <g fill="#4B4B4B">
+      <rect x="282" y="158" width="2" height="12"/><rect x="286" y="158" width="1" height="12"/><rect x="289" y="158" width="3" height="12"/>
+      <rect x="294" y="158" width="1" height="12"/><rect x="297" y="158" width="2" height="12"/><rect x="301" y="158" width="3" height="12"/>
+      <rect x="306" y="158" width="1" height="12"/><rect x="309" y="158" width="2" height="12"/><rect x="313" y="158" width="1" height="12"/>
+      <rect x="316" y="158" width="3" height="12"/><rect x="321" y="158" width="1" height="12"/><rect x="324" y="158" width="2" height="12"/>
+      <rect x="328" y="158" width="1" height="12"/><rect x="331" y="158" width="3" height="12"/><rect x="336" y="158" width="1" height="12"/>
+      <rect x="339" y="158" width="2" height="12"/><rect x="343" y="158" width="3" height="12"/><rect x="348" y="158" width="1" height="12"/>
+      <rect x="351" y="158" width="2" height="12"/><rect x="355" y="158" width="1" height="12"/><rect x="358" y="158" width="3" height="12"/>
+      <rect x="363" y="158" width="1" height="12"/><rect x="366" y="158" width="2" height="12"/>
+    </g>
+  </g>
+  <!-- cartão traseiro -->
+  <g transform="rotate(-14 205 112)">
+    <rect x="148" y="84" width="112" height="70" rx="9" fill="#F6BE00"/>
+    <rect x="148" y="98" width="112" height="13" fill="#4B4B4B"/>
+    <rect x="156" y="124" width="46" height="5" rx="2.5" fill="#FFE27A"/>
+  </g>
+  <!-- cartão da frente -->
+  <g transform="rotate(34 235 160)">
+    <rect x="178" y="125" width="112" height="70" rx="9" fill="#F0C419"/>
+    <rect x="178" y="125" width="112" height="70" rx="9" fill="url(#g)"/>
+    <rect x="192" y="146" width="22" height="17" rx="3" fill="#E09A00"/>
+    <rect x="192" y="173" width="46" height="5" rx="2.5" fill="#FFE27A"/>
+  </g>
+  <defs>
+    <linearGradient id="g" x1="178" y1="125" x2="290" y2="195" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE27A" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#F6BE00" stop-opacity=".4"/>
+    </linearGradient>
+  </defs>
+</svg>

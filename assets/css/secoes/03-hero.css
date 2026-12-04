@@ -1,0 +1,60 @@
+/* HERO */
+.hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.hero .hero__swiper {
+  width: 100%;
+}
+.hero .swiper-slide {
+  overflow: hidden;
+}
+.hero__quadro::after {
+  content: "";
+  position: absolute;
+  inset: 0px;
+  background: linear-gradient(rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.45) 100%);
+  pointer-events: none;
+}
+.hero .swiper-pagination {
+  bottom: 20px;
+}
+.hero .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  opacity: 1;
+  transition: background 0.3s, transform 0.3s;
+}
+.hero .swiper-pagination-bullet-active {
+  background: var(--cor-amarelo);
+  transform: scale(1.3);
+}
+@media (max-width: 600px) {
+  .hero .swiper-pagination {
+    bottom: 12px;
+  }
+}
+.hero__quadro {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.hero__imagem {
+  aspect-ratio: 2.55 / 1;
+  width: 100%;
+  height: auto;
+  max-height: 565px;
+  object-fit: cover;
+  display: block;
+}
+@media (max-width: 600px) {
+  /* banner do celular: 420 × 620 (proporção mantida em telas de 320 a 600 px) */
+  .hero__imagem {
+    aspect-ratio: 420 / 620;
+    max-height: none;
+    object-position: center;
+  }
+}
+

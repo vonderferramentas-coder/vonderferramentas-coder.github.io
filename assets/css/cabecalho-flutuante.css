@@ -1,0 +1,27 @@
+/* =====================================================================
+   CABEÇALHO INTELIGENTE (desktop e celular) — some ao rolar para baixo e volta deslizando ao rolar para cima
+   Script: assets/js/cabecalho-flutuante.js.    O cabeçalho fica fixo no topo e desliza para fora/para dentro da tela com transform; uma "reserva" do mesmo tamanho
+   ocupa o lugar dele no conteúdo.
+   ===================================================================== */
+.cab-inteligente {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: auto !important;
+  z-index: 150 !important;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s;
+  will-change: transform;
+}
+.cab-inteligente.cab-escondido { transform: translateY(-100%); box-shadow: none; }
+.cab-inteligente.cab-sombra:not(.cab-escondido) { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2); }
+.cabecalho-reserva { width: 100%; pointer-events: none; }
+
+/* celular: sem will-change, o navegador redesenha o logo (SVG) na resolução da tela e ele não fica granulado/serrilhado */
+@media (max-width: 900px) {
+  .cab-inteligente { will-change: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cab-inteligente { transition: none; }
+}

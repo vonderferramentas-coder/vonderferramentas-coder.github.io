@@ -1,0 +1,152 @@
+/* DESTAQUE-LAVADORA */
+.destaque-lavadora {
+  align-items: center;
+  background-color: var(--cor-cinza-cartao);
+  display: flex;
+  gap: 40px;
+  justify-content: center;  /* texto (500) + imagem (500) formam um conjunto centralizado na tela */
+  width: 100%;
+  padding: 0px 24px;
+  box-sizing: border-box;
+}
+@media (max-width: 900px) {
+  .destaque-lavadora {
+    flex-direction: column;
+    text-align: center;
+    gap: 24px;
+    padding: 48px 24px;
+  }
+}
+.destaque-lavadora__conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 0 1 500px;  /* 500px, como a imagem; só encolhe se a tela não comportar os dois */
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .destaque-lavadora__conteudo {
+    flex: none;  /* coluna empilhada: sem o flex-basis de 500px (viraria 500px de altura) */
+    align-items: center;
+    width: 100%;
+    padding: 40px 0px 0px;
+  }
+}
+.destaque-lavadora__titulo {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 50px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0px;
+  line-height: 1.25;
+  margin: 0px;
+}
+@media (max-width: 600px) {
+  .destaque-lavadora__titulo {
+    font-size: 34px;
+  }
+}
+/* desktop: as duas linhas ("Lavadora e Aspirador" / "2 em 1 LAV 1580") nunca quebram; a fonte encolhe um pouco em telas mais estreitas para caber na coluna */
+@media (min-width: 901px) {
+  .destaque-lavadora__titulo {
+    font-size: min(50px, 4.5vw);
+    white-space: nowrap;
+  }
+}
+.destaque-lavadora__texto {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: 0px;
+  line-height: 1.4;
+  margin: 0px;
+}
+@media (max-width: 600px) {
+  .destaque-lavadora__texto {
+    font-size: 18px;
+  }
+}
+.destaque-lavadora__leve {
+  font-weight: 300;
+}
+.destaque-lavadora__forte {
+  font-family: var(--fonte);
+  font-weight: 500;
+}
+.destaque-lavadora__botao {
+  align-items: center;
+  background-color: var(--cor-preto);
+  border-width: medium;
+  border-style: none;
+  border-color: currentcolor;
+  border-image: none;
+  border-radius: 100px;
+  color: var(--cor-amarelo);
+  cursor: pointer;
+  display: flex;
+  font-family: var(--fonte);
+  font-size: 20px;
+  font-weight: 700;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0;
+  text-align: center;
+  width: 286px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.destaque-lavadora__botao:hover {
+  transform: translateY(-2px);
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 6px 18px;
+}
+@media (max-width: 900px) {
+  .destaque-lavadora__botao {
+    display: none;
+  }
+}
+.destaque-lavadora__botao-movel {
+  display: none;
+}
+@media (max-width: 900px) {
+  .destaque-lavadora__botao-movel {
+    align-items: center;
+    background-color: var(--cor-preto);
+    border-width: medium;
+    border-style: none;
+    border-color: currentcolor;
+    border-image: none;
+    border-radius: 100px;
+    color: var(--cor-amarelo);
+    cursor: pointer;
+    display: flex;
+    font-family: var(--fonte);
+    font-size: 20px;
+    font-weight: 700;
+    justify-content: center;
+    padding: 15px 40px;
+    text-align: center;
+    width: 80%;
+    margin: 24px auto 40px;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .destaque-lavadora__botao-movel:hover {
+    transform: translateY(-2px);
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 6px 18px;
+  }
+}
+.destaque-lavadora__imagem {
+  width: 500px;   /* desktop: a imagem (500 × 500) define a altura do destaque */
+  height: 500px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+@media (max-width: 900px) {
+  .destaque-lavadora__imagem {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+  }
+}
+

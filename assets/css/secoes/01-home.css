@@ -1,0 +1,17 @@
+/* HOME */
+.home {
+  align-items: center;
+  background-color: var(--cor-branco);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  gap: 48px;  /* espaço padrão entre seções no celular */
+  padding-bottom: 0px;
+  margin-top: -34px;
+}
+@media (min-width: 601px) {
+  .home { gap: 64px; }  /* desktop: 64px entre seções */
+}

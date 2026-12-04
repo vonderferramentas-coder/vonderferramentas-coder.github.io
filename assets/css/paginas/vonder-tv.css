@@ -1,0 +1,366 @@
+﻿/* =====================================================================
+   VONDER TV — banner, carrosséis de vídeos e janela do player
+   Cabeçalho, newsletter e rodapé usam os mesmos arquivos da Home.
+   ===================================================================== */
+
+.tv {
+  --tv-largura: 1248px;
+  --tv-margem: max(24px, calc(50% - 624px));
+  background: var(--cor-branco);
+  display: flex;
+  flex-direction: column;
+  gap: 88px;
+  overflow-x: hidden;
+  padding-bottom: 96px;
+  margin-top: -20px; /* a faixa de cima fica por baixo dos cantos arredondados do cabeçalho (o overflow cortaria o banner se ele subisse sozinho) */
+  padding-top: 20px;
+  width: 100%;
+}
+.tv-conteiner { box-sizing: border-box; margin: 0 auto; max-width: 1296px; padding: 0 24px; width: 100%; }
+
+/* ---------- textos e botões ---------- */
+.tv-titulo {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 45px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+}
+.tv-subtitulo {
+  color: var(--cor-cinza-texto);
+  font-family: var(--fonte);
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.2;
+  margin: 12px 0 0;
+}
+.tv-botao {
+  align-items: center;
+  border: 0;
+  border-radius: 100px;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--fonte);
+  font-size: 20px;
+  font-weight: 700;
+  gap: 10px;
+  height: 50px;
+  justify-content: center;
+  padding: 0 40px;
+  text-decoration: none;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.tv-botao:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); transform: translateY(-2px); }
+.tv-botao--preto { background: var(--cor-preto); color: var(--cor-amarelo); }
+.tv-botao--amarelo { background: var(--cor-amarelo); color: var(--cor-preto); padding: 0 56px; }
+.tv-play {
+  border-bottom: 8px solid transparent;
+  border-left: 14px solid currentColor;
+  border-top: 8px solid transparent;
+  display: inline-block;
+  height: 0;
+  width: 0;
+}
+
+/* ---------- topo ---------- */
+.tv-topo {
+  background: linear-gradient(180deg, #f3e9c4, var(--cor-branco));
+  margin-top: -20px; /* sobe por baixo dos cantos arredondados do cabeçalho: ali aparece a foto, não o branco da página */
+  min-height: 584px;
+  overflow: hidden;
+  position: relative;
+}
+.tv-topo__fundo { height: 100%; inset: 0; object-fit: cover; object-position: right center; position: absolute; width: 100%; }
+.tv-topo::after { background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.88) 30%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 70%); content: ""; inset: 20px 0 0; pointer-events: none; position: absolute; z-index: 0; }
+.tv-topo__conteudo { padding-bottom: 80px; padding-top: 88px; position: relative; z-index: 1; }
+.tv-topo__trilha { color: #222; font-family:var(--fonte);font-weight:300; font-size: 18px; margin: 0 0 56px; }
+.tv-topo__trilha a { color: inherit; text-decoration: none; }
+.tv-topo__trilha span { font-family:var(--fonte); font-weight: 700; }
+.tv-topo__titulo {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-weight: 700;
+  font-size: 56px;
+  font-style: italic;
+  line-height: 1.2;
+  margin: 0 0 24px;
+}
+.tv-topo__texto { color: var(--cor-preto); font-family:var(--fonte);font-weight:300; font-size: 24px; line-height: 1.55; margin: 0 0 32px; }
+.tv-topo__texto strong { font-family:var(--fonte);font-weight:700; }
+
+/* ---------- explore o universo ---------- */
+.tv-explore { align-items: center; display: flex; flex-direction: column; gap: 8px; margin-top: -24px; text-align: center; }
+.tv-explore__chamada { color: var(--cor-preto); font-family:var(--fonte);font-weight:300; font-size: 40px; font-style: italic; margin: 0; }
+.tv-explore__logo { height: auto; max-width: 70%; width: 351px; }
+.tv-explore__texto { color: var(--cor-preto); font-family:var(--fonte);font-weight:300; font-size: 24px; line-height: 1.4; margin: 8px 0 12px; max-width: 800px; }
+
+/* ---------- carrossel em leque (destaque e animadas) ---------- */
+.tv-destaque__carrossel { margin: 0 auto; position: relative; width: 100%; }
+.tv-destaque__swiper, .tv-animadas__swiper { margin: 0 auto; max-width: 100%; overflow: hidden; padding: 12px 0; position: relative; }
+.tv-destaque__swiper .swiper-slide { width: min(854px, 50vw); }
+.tv-animadas__swiper .swiper-slide { width: 500px; }
+.tv-destaque__cartao, .tv-animada {
+  background: #1b1b1b;
+  border-radius: 16px;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+}
+.tv-destaque__cartao { aspect-ratio: 854 / 480; }
+.tv-animada { aspect-ratio: 1 / 1; }
+.tv-destaque__cartao img, .tv-animada img { display: block; height: 100%; object-fit: cover; width: 100%; }
+.tv-destaque__acao { bottom: 28px; left: 50%; position: absolute; transform: translateX(-50%); }
+.tv-destaque__acao .tv-botao { height: 60px; min-width: 400px; }
+.tv-animada__nome {
+  background: rgba(14, 14, 14, 0.6);
+  backdrop-filter: blur(30px);
+  border-radius: 100px;
+  bottom: 22px;
+  color: var(--cor-branco);
+  font-family: var(--fonte);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 700;
+  left: 50%;
+  padding: 12px 28px;
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.tv-seta { cursor: pointer; height: 34px; position: absolute; top: 50%; transform: translateY(-50%); transition: opacity 0.2s; width: 34px; z-index: 5; }
+.tv-seta:hover { opacity: 0.7; }
+.tv-seta--ant { left: max(24px, calc(50% - 720px + 24px)); }
+.tv-seta--prox { right: max(24px, calc(50% - 720px + 24px)); }
+.tv-animadas { display: flex; flex-direction: column; gap: 28px; }
+.tv-animadas__cabecalho { text-align: center; }
+
+/* ---------- fileiras de vídeos ---------- */
+.tv-fileira { display: flex; flex-direction: column; gap: 20px; }
+.tv-fileira__cabecalho { align-items: flex-end; display: flex; gap: 32px; justify-content: space-between; }
+.tv-fileira__cabecalho .tv-subtitulo { max-width: 400px; }
+.tv-trilho {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.tv-trilho::-webkit-scrollbar { display: none; }
+.tv-cartao { background: none; border: 0; cursor: pointer; display: flex; flex: 0 0 354px; flex-direction: column; gap: 14px; padding: 0; scroll-snap-align: start; text-align: left; }
+.tv-miniatura { aspect-ratio: 16 / 9; background: var(--cor-cinza-carregando); border-radius: 15px; overflow: hidden; position: relative; }
+.tv-miniatura img { display: block; height: 100%; object-fit: cover; width: 100%; }
+.tv-cartao__titulo { color: #1a1a1a; font-family:var(--fonte); font-size: 20px; font-weight: 700; line-height: 1.2; }
+.tv-miniatura::after, .tv-vertical::after, .tv-alvim__video::after, .tv-destaque__cartao::after, .tv-animada::after, .tv-modal__player::after {
+  background: rgba(150, 150, 150, 0.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 52% no-repeat;
+  border-radius: 50%;
+  content: "";
+  height: 60px;
+  left: 50%;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.25s;
+  width: 60px;
+}
+.tv-cartao:hover .tv-miniatura::after, .tv-vertical:hover::after, .tv-alvim__video:hover::after,
+.tv-destaque__cartao:hover::after, .tv-animada:hover::after, .tv-modal__player:hover::after { opacity: 1; }
+.tv-destaque__cartao::after { top: 40%; }
+
+/* ---------- reels (verticais) ---------- */
+.tv-reels { align-items: center; display: flex; gap: 48px; padding-left: var(--tv-margem); }
+.tv-reels--inverso { flex-direction: row; padding-left: 0; padding-right: var(--tv-margem); }
+.tv-reels__texto { display: flex; flex: 0 0 400px; flex-direction: column; gap: 24px; }
+.tv-reels__texto .tv-subtitulo { margin: 0; }
+.tv-reels__texto .tv-botao { align-self: flex-start; width: 322px; }
+.tv-reels__setas { display: flex; gap: 10px; }
+.tv-seta-pequena { cursor: pointer; height: 33px; transition: opacity 0.2s; width: 33px; }
+.tv-seta-pequena:hover { opacity: 0.7; }
+.tv-reels__swiper { flex: 1; min-width: 0; overflow: visible; }
+.tv-reels__swiper .swiper-slide { width: 270px; }
+.tv-vertical { aspect-ratio: 270 / 480; background: var(--cor-cinza-carregando); border-radius: 15px; cursor: pointer; overflow: hidden; position: relative; }
+.tv-vertical img { display: block; height: 100%; object-fit: cover; width: 100%; }
+
+/* ---------- Alvim ---------- */
+.tv-alvim__quadro {
+  align-items: center;
+  background: var(--cor-cinza-cartao);
+  border-radius: 20px;
+  display: flex;
+  gap: 48px;
+  margin-top: 90px;
+  padding: 48px 50px;
+  position: relative;
+}
+.tv-alvim__texto { display: flex; flex: 0 0 400px; flex-direction: column; gap: 24px; }
+.tv-alvim__texto .tv-subtitulo { font-size: 22px; margin: 0; }
+.tv-alvim__texto .tv-botao { align-self: flex-start; width: 322px; }
+.tv-alvim__video { aspect-ratio: 585 / 329; background: #ddd; border-radius: 15px; cursor: pointer; flex: 0 1 585px; min-width: 0; overflow: hidden; position: relative; }
+.tv-alvim__video img { display: block; height: 100%; object-fit: cover; width: 100%; }
+.tv-alvim__personagem { bottom: 0; height: 500px; object-fit: contain; pointer-events: none; position: absolute; right: -12px; }
+
+/* ---------- canal ---------- */
+.tv-canal { align-items: center; display: flex; gap: 48px; justify-content: space-between; }
+.tv-canal__texto { display: flex; flex: 0 0 420px; flex-direction: column; gap: 24px; }
+.tv-canal__texto .tv-subtitulo { font-size: 22px; margin: 0; }
+.tv-canal__texto .tv-botao { align-self: flex-start; width: 286px; }
+.tv-canal__imagem { flex: 1 1 0; max-width: 100%; min-width: 0; width: 700px; }
+
+/* ---------- janela do vídeo ---------- */
+.tv-modal { align-items: flex-start; background: rgba(0, 0, 0, 0.6); display: flex; inset: 0; justify-content: center; overflow-y: auto; padding: 170px 106px 40px; position: fixed; z-index: 1000; }
+.tv-modal[hidden] { display: none; }
+.tv-modal__caixa { background: var(--cor-branco); border-radius: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; max-width: 1228px; padding: 56px 90px 64px; position: relative; width: 100%; }
+.tv-modal__fechar { background: none; border: 0; color: #222; cursor: pointer; font-size: 38px; line-height: 1; position: absolute; right: 48px; top: 32px; }
+.tv-modal__titulo { font-family:var(--fonte);font-weight:700; font-size: 40px; font-style: italic; line-height: 1.15; margin: 20px 60px 0 0; }
+.tv-modal__desc { color: var(--cor-cinza-texto); font-family:var(--fonte);font-weight:300; font-size: 24px; line-height: 1.2; margin: 0; }
+.tv-modal__desc:empty { display: none; }
+.tv-modal__compartilhar { align-self: flex-start; padding: 0 40px; width: 270px; }
+.tv-modal__player { aspect-ratio: 16 / 9; background: #111; border-radius: 15px; cursor: pointer; margin-top: 4px; overflow: hidden; position: relative; width: 100%; }
+.tv-modal__player.is-tocando { cursor: default; }
+.tv-modal__player.is-tocando::after { display: none; }
+.tv-modal__player img { display: block; height: 100%; object-fit: cover; width: 100%; }
+.tv-modal__player iframe { border: 0; height: 100%; inset: 0; position: absolute; width: 100%; }
+.tv-modal__player::after { height: 100px; opacity: 1; width: 100px; }
+.tv-aviso { background: var(--cor-preto); border-radius: 100px; bottom: 24px; color: var(--cor-amarelo); font-family:var(--fonte);font-weight:700; left: 50%; padding: 10px 22px; position: fixed; transform: translateX(-50%); z-index: 1100; }
+
+/* ---------- telas menores ---------- */
+@media (max-width: 1100px) {
+  .tv-reels, .tv-reels--inverso { flex-direction: column; gap: 28px; padding: 0 var(--tv-margem); }
+  .tv-reels--inverso .tv-reels__texto { order: -1; }
+  .tv-reels__texto { flex: none; width: 100%; }
+  .tv-reels__swiper { overflow: hidden; width: 100%; }
+  .tv-alvim__quadro { flex-direction: column; padding: 40px 28px 0; }
+  .tv-alvim__texto { flex: none; width: 100%; }
+  .tv-alvim__video { flex: none; width: 100%; }
+  .tv-alvim__personagem { height: 360px; margin: -40px 0 0 auto; position: static; }
+  .tv-canal { flex-direction: column; }
+  .tv-canal__texto { flex: none; width: 100%; }
+  .tv-modal { padding: 90px 24px 24px; }
+  .tv-modal__caixa { padding: 48px 32px 40px; }
+}
+@media (max-width: 700px) {
+  .tv { gap: 56px; padding-bottom: 56px; }
+  .tv-titulo { font-size: 30px; }
+  .tv-subtitulo { font-size: 18px; }
+  .tv-botao { font-size: 16px; height: 44px; padding: 0 28px; }
+  .tv-topo { min-height: 500px; }
+  .tv-topo__conteudo { padding-top: 60px; }
+  .tv-topo__trilha { margin-bottom: 32px; }
+  .tv-topo__titulo { font-size: 38px; }
+  .tv-topo__texto { font-size: 18px; }
+  .tv-explore__chamada { font-size: 28px; }
+  .tv-explore__logo { height: 56px; }
+  .tv-explore__texto { font-size: 18px; }
+  .tv-destaque__swiper .swiper-slide { width: 300px; }
+  .tv-animadas__swiper .swiper-slide { width: 260px; }
+  .tv-destaque__acao .tv-botao { height: 44px; min-width: 0; padding: 0 28px; }
+  .tv-destaque__acao { bottom: 14px; }
+  .tv-animada__nome { font-size: 16px; padding: 8px 18px; }
+  .tv-seta { display: none; }
+  .tv-seta-pequena { height: 36px; width: 36px; }
+  .tv-fileira__cabecalho { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .tv-cartao { flex-basis: 260px; }
+  .tv-cartao__titulo { font-size: 16px; }
+  .tv-reels__swiper .swiper-slide { width: 210px; }
+  .tv-reels__texto .tv-botao, .tv-alvim__texto .tv-botao { width: 100%; }
+  .tv-modal__titulo { font-size: 26px; margin-right: 36px; }
+  .tv-modal__desc { font-size: 18px; }
+  .tv-modal__fechar { right: 20px; top: 16px; }
+  .tv-modal__compartilhar { width: 100%; }
+}
+
+/* o carrossel pode "sangrar" para a borda da tela, mas é cortado no lado do texto */
+.tv-reels__swiper { clip-path: inset(-10px -100vw -10px 0); }
+.tv-reels--inverso .tv-reels__swiper { clip-path: inset(-10px 0 -10px -100vw); }
+@media (max-width: 1100px) { .tv-reels__swiper, .tv-reels--inverso .tv-reels__swiper { clip-path: none; } }
+/* só o card do meio mostra o botão */
+.tv-destaque__swiper .swiper-slide:not(.swiper-slide-active) .tv-destaque__acao { display: none; }
+
+/* ---------- carrossel vertical: o card anterior encolhe e fica atrás do ativo (igual aos Lançamentos da Home) ---------- */
+.tv-reels__swiper .swiper-slide { height: auto; }
+.tv-reels__swiper .swiper-slide-prev { z-index: 0; }
+.tv-reels__swiper .swiper-slide-active { z-index: 1; }
+.tv-vertical {
+  direction: ltr;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s cubic-bezier(0.22, 1, 0.36, 1), height 0.6s cubic-bezier(0.22, 1, 0.36, 1), margin-top 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tv-reels__swiper .swiper-slide:has(~ .swiper-slide-active) .tv-vertical {
+  filter: brightness(0.78);
+  opacity: 0.42;
+  transform: translateX(130px) scale(0.7);
+}
+.tv-reels__swiper[dir="rtl"] .swiper-slide:has(~ .swiper-slide-active) .tv-vertical { transform: translateX(-130px) scale(0.7); }
+.tv-reels__swiper.is-resetting .tv-vertical { transition: none; }
+@media (max-width: 1100px) {
+  .tv-reels__swiper .swiper-slide:has(~ .swiper-slide-active) .tv-vertical { filter: none; opacity: 1; transform: none; }
+}
+
+/* fileiras: sem degradê; os cards seguem até a borda da tela (o último fica cortado) */
+.tv-trilho { margin-right: calc(-1 * max(24px, 50vw - 624px)); }
+
+/* setas da fileira: ao lado do botão "Ver tudo" (cinza, iguais às de Shorts e Reels) */
+.tv-fileira__acoes { align-items: center; display: flex; flex-shrink: 0; gap: 24px; }
+@media (max-width: 700px) { .tv-fileira__acoes .tv-reels__setas { display: none; } }
+
+/* setas do carrossel em leque: dentro da margem do conteúdo */
+.tv-seta--ant { left: max(24px, calc(50% - 624px)); }
+.tv-seta--prox { right: max(24px, calc(50% - 624px)); }
+
+/* cards de trás do destaque: mais apagados e acinzentados */
+
+/* menos espaço entre "Ferramentas animadas" e o bloco do canal */
+.tv-canal { margin-top: -88px; }
+@media (max-width: 700px) { .tv-canal { margin-top: -24px; } }
+
+/* bloco do canal: imagem recortada e maior, com menos espa�o em volta */
+.tv-canal { margin-top: -56px; margin-bottom: -40px; gap: 24px; }
+.tv-canal__texto { flex: 0 0 380px; }
+.tv-canal__imagem { flex: 1 1 0; max-width: 760px; width: 760px; }
+@media (max-width: 1100px) { .tv-canal { margin-bottom: 0; } .tv-canal__imagem { max-width: 100%; width: 100%; } }
+/* o fade das bordas já está embutido na própria imagem (sem máscara, para não desfocar) */
+.tv-canal__texto { flex: 0 0 440px; }
+
+
+.tv-canal__imagem { image-rendering: auto; height: auto; }
+
+/* ---------- mesmo comportamento do "Quem apoia a VONDER" (Blog) ---------- */
+.tv-destaque__swiper .swiper-slide:not(.swiper-slide-active):not(.swiper-slide-prev):not(.swiper-slide-next),
+.tv-animadas__swiper .swiper-slide:not(.swiper-slide-active):not(.swiper-slide-prev):not(.swiper-slide-next) { opacity: 0 !important; pointer-events: none; }
+.tv-destaque__swiper .swiper-slide-prev, .tv-destaque__swiper .swiper-slide-next,
+.tv-animadas__swiper .swiper-slide-prev, .tv-animadas__swiper .swiper-slide-next { cursor: pointer; }
+.tv-destaque__swiper, .tv-animadas__swiper { padding: 32px 0; }
+.tv-destaque__swiper .swiper-slide { width: min(640px, 46vw); }
+.tv-destaque__cartao, .tv-animada { box-shadow: 0 0 30px rgba(0, 0, 0, 0.5); }
+
+/* fileiras: os cards que passam pela esquerda continuam até a borda da tela (saem "para fora da margem") */
+.tv-trilho {
+  --tv-borda: max(24px, calc(50vw - 624px));
+  margin-left: calc(-1 * var(--tv-borda));
+  padding-left: var(--tv-borda);
+  scroll-padding-left: var(--tv-borda);
+  box-sizing: border-box;
+}
+.tv-trilho::after { content: ""; flex: 0 0 1px; }
+
+/* vídeos verticais (Shorts e Reels): a janela mostra o player em 9:16, no tamanho do vídeo */
+.tv-modal__player.is-vertical { aspect-ratio: 9 / 16; height: min(72vh, 680px); margin: 4px auto 0; width: auto; }
+@media (max-width: 700px) { .tv-modal__player.is-vertical { height: min(70vh, 560px); } }
+
+/* ---------- ajustes do celular (conferidos em 420px) ---------- */
+@media (max-width: 1100px) {
+  .tv-canal__imagem { flex: none; height: auto; }
+}
+@media (max-width: 700px) {
+  /* texto do banner legível sobre a foto */
+  .tv-topo::after { background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 45%, rgba(255, 255, 255, 0) 80%); content: ""; inset: 0; pointer-events: none; position: absolute; }
+  .tv-topo__conteudo { z-index: 2; }
+  .tv-topo__fundo { object-position: 70% bottom; }
+  /* carrossel de destaque: card central grande e botão numa linha */
+  .tv-destaque__swiper .swiper-slide { width: 72vw; }
+  .tv-destaque__acao .tv-botao { font-size: 14px; height: 38px; padding: 0 18px; white-space: nowrap; }
+  .tv-alvim__quadro { margin-top: 24px; padding: 32px 22px 0; }
+  .tv-modal__caixa.is-vertical { padding-bottom: 32px; }
+}

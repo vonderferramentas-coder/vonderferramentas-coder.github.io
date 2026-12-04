@@ -1,0 +1,81 @@
+{
+    "slug":  "trincas-em-paredes-e-estruturas-como-identificar-entender-e",
+    "categoria":  "Dica FG",
+    "titulo":  "Trincas em paredes e estruturas: como identificar, entender e reparar corretamente",
+    "tituloCurto":  "Trincas em paredes e e...",
+    "subtitulo":  "Entenda como identificar diferentes tipos de trincas, suas principais causas e as formas corretas de reparo para garantir mais segurança e durabilidade em paredes, tetos e superfícies.",
+    "data":  "2026-07-09",
+    "resumo":  "As trincas são manifestações comuns em paredes e tetos que indicam algum tipo de movimentação ou tensão na estrutura. Em geral, apresentam abertura en…",
+    "blocos":  [
+                   {
+                       "tipo":  "p",
+                       "html":  "As trincas são manifestações comuns em paredes e tetos que indicam algum tipo de movimentação ou tensão na estrutura. Em geral, apresentam abertura entre 1 mm e 3 mm e devem ser observadas com atenção, pois podem sinalizar desde processos naturais de acomodação até problemas mais relevantes na construção."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "É importante diferenciar os tipos de aberturas. As fissuras são mais superficiais, com até 1 mm, geralmente estéticas. Já as trincas possuem abertura intermediária e podem indicar movimentações na estrutura. Acima de 3 mm, já são classificadas como rachaduras, exigindo obrigatoriamente atenção e análise técnica especializada."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Principais tipos de trincas e suas causas"
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "As trincas podem surgir em diferentes formatos, e cada padrão ajuda a entender sua origem:"
+                   },
+                   {
+                       "tipo":  "ul",
+                       "itens":  [
+                                     "Trincas horizontais próximas ao teto ou laje: geralmente estão relacionadas à dilatação térmica dos materiais. Com o calor, a laje se expande e exerce pressão sobre as paredes, gerando esse tipo de abertura.",
+                                     "Trincas inclinadas (aproximadamente 45°) próximas a portas e janelas: são bastante comuns e costumam indicar movimentação da fundação ou acomodação do solo. Também podem surgir devido à concentração de esforços nos cantos das aberturas.",
+                                     "Trincas verticais em paredes ou cantos: normalmente associadas à acomodação natural da estrutura ou falhas na amarração dos elementos de alvenaria.",
+                                     "Trincas em formato aleatório (tipo “mapa”): costumam estar ligadas a problemas na aplicação do reboco ou da argamassa, como excesso de água na mistura ou cura inadequada do material.",
+                                     "Trincas em peças plásticas: em materiais plásticos, podem ocorrer devido à exposição ao sol (raios UV), variações térmicas, agentes químicos ou esforço mecânico. Dependendo do caso, podem ser reparadas com solda plástica, adesivos específicos ou selantes apropriados."
+                                 ]
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Como realizar o reparo de trincas"
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Antes de qualquer intervenção, é fundamental avaliar se a trinca está ativa (ainda evoluindo) ou passiva (estabilizada). As trincas passivas permitem reparos estéticos mais simples."
+                   },
+                   {
+                       "tipo":  "ul",
+                       "itens":  [
+                                     "Abertura da trinca: Utilize uma espátula para abrir levemente a fenda em formato de “V”, facilitando a penetração do material de reparo.",
+                                     "Limpeza da área: Remova poeira e resíduos com pincel ou aspirador, garantindo melhor aderência do produto.",
+                                     "Vedação: Preencha a abertura com selante elástico ou massa específica para trincas. Produtos acrílicos são recomendados por acompanhar melhor a dilatação da superfície."
+                                 ]
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Reparos mais técnicos em casos específicos"
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Quando há quebra de peças ou vazamentos, pode ser necessário um reparo mais robusto:"
+                   },
+                   {
+                       "tipo":  "ul",
+                       "itens":  [
+                                     "Solda plástica: utilizada em peças plásticas, pode ser feita com ferro de solda ou soprador térmico para recompor as bordas. Em alguns casos, reforços internos com grampos ou material metálico podem aumentar a resistência.",
+                                     "Colagem estrutural: adesivos como epóxi ou cianoacrilato podem ser aplicados para união de partes rompidas.",
+                                     "Reforço com tela: em áreas sujeitas a movimentação, pode-se aplicar tela de fibra de vidro sobre a primeira camada de massa, seguida de uma nova aplicação para maior estabilidade."
+                                 ]
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Acabamento finalApós a secagem completa, aplica-se massa corrida em áreas internas ou massa acrílica em externas. Em seguida, lixa-se a superfície e realiza-se a pintura."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Atenção importante: Trincas com abertura superior a 3 mm, que aumentam com o tempo ou apresentam evolução contínua, devem ser avaliadas por um profissional qualificado, como engenheiro ou arquiteto, pois podem indicar problemas estruturais mais sérios."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Gostou do conteúdo? Continue conosco e acompanhe várias outras dicas sobre construção civil!"
+                   }
+               ]
+}

@@ -1,0 +1,214 @@
+/* BLOG */
+.blog__carrossel {
+  position: relative;
+  width: 100%;
+}
+.blog__seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  cursor: pointer;
+  z-index: 2;
+  transition: opacity 0.2s;
+}
+.blog__seta:hover {
+  opacity: 0.7;
+}
+.blog__seta.is-anterior {
+  left: -62px;
+}
+.blog__seta.is-proxima {
+  right: -62px;
+}
+@media (max-width: 1000px) {
+  .blog__seta {
+    display: none;
+  }
+}
+.blog__viewport {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  align-items: stretch;
+}
+@media (max-width: 600px) {
+  .blog__viewport {
+    gap: 0px;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .blog__viewport::-webkit-scrollbar {
+    display: none;
+  }
+}
+.blog__card {
+  position: relative;
+  height: 480px;
+  border-radius: 15px;
+  overflow: hidden;
+  flex: 1 1 0px;
+  width: auto;
+  cursor: pointer;
+  will-change: flex, width;
+  transition: flex 0.65s cubic-bezier(0.22, 1, 0.36, 1), width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.blog__card > img {
+  filter: none;
+}
+@media (max-width: 600px) {
+  .blog__card {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 420px;
+    scroll-snap-align: start;
+    cursor: default;
+    opacity: 1;
+  }
+}
+.blog__card-imagem {
+  position: absolute;
+  inset: 0px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s;
+}
+.blog__card-degrade {
+  position: absolute;
+  inset: 0px;
+  background: linear-gradient(rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.82) 100%);
+}
+.blog__card-conteudo {
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  right: 0px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 18px;
+  box-sizing: border-box;
+}
+.blog__card-titulo {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--cor-amarelo);
+  display: -webkit-box;
+  font-family: var(--fonte);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 600px) {
+  .blog__card-titulo {
+    -webkit-line-clamp: 2;
+  }
+}
+.blog__card-texto {
+  color: var(--cor-branco);
+  display: -webkit-box;
+  font-family: var(--fonte);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.4;
+  margin: 0px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+@media (max-width: 600px) {
+  .blog__card-texto {
+    -webkit-line-clamp: 2;
+  }
+}
+.blog__card-link {
+  color: var(--cor-branco);
+  font-family: var(--fonte);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+a.blog__card-link:hover { text-decoration: underline; }
+.blog {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: 1292px;
+  padding: 0px 24px;
+  box-sizing: border-box;
+}
+.blog__cabecalho {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  justify-content: space-between;
+  width: 100%;
+}
+.blog__titulo {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 45px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0px;
+  line-height: 1.1;
+}
+@media (max-width: 600px) {
+  .blog__titulo {
+    font-size: 32px;
+  }
+}
+.blog__todos {
+  align-items: center;
+  background-color: var(--cor-preto);
+  border-width: medium;
+  border-style: none;
+  border-color: currentcolor;
+  border-image: none;
+  border-radius: 100px;
+  color: var(--cor-amarelo);
+  cursor: pointer;
+  display: flex;
+  font-family: var(--fonte);
+  font-size: 20px;
+  font-weight: 700;
+  height: 50px;
+  justify-content: center;
+  padding: 15px 48px;
+  white-space: nowrap;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.blog__todos:hover {
+  transform: translateY(-2px);
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 6px 18px;
+}
+
+
+/* Desktop: "Ver Tudo" fica na base do título, encostado na direita, com o tamanho padrão dos botões (286 × 48). */
+@media (min-width: 601px) {
+  .blog__cabecalho { align-items: flex-end; }
+  .blog__todos { box-sizing: border-box; height: 48px; padding: 0; width: 286px; }
+}
+
+/* Desktop: cards de 286 × 480 px, distribuídos na largura do bloco (a largura de cada um só muda quando um card é aberto) */
+@media (min-width: 601px) {
+  .blog__viewport { justify-content: space-between; }
+  .blog__card { flex: 0 1 286px; height: 480px; }  /* 286 quando cabe; em telas mais estreitas os 4 cards encolhem juntos (sem sair da tela) */
+}
+
+/* Card em destaque (blog.js): o clicado cresce e os outros ficam em preto e branco */
+@media (min-width: 601px) {
+  .blog__viewport.tem-ativo .blog__card { flex: 3 1 0; }
+  .blog__viewport.tem-ativo .blog__card.is-ativo { flex: 8 1 0; }
+}
+.blog__viewport.tem-ativo .blog__card:not(.is-ativo) > img { filter: grayscale(1); }

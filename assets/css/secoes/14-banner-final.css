@@ -1,0 +1,23 @@
+/* BANNER-FINAL */
+.home .banner-final {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1292px;
+  box-sizing: border-box;
+  margin-bottom: -40px;
+}
+@media (min-width: 601px) {
+  .home .banner-final { margin-top: -40px; }  /* suporte → banner = 24px (64 de gap - 40): a imagem já tem bastante teto branco */
+}
+@media (max-width: 600px) {
+  .home .banner-final {
+    margin-bottom: -24px;
+  }
+}
+.home .banner-final__imagem {
+  aspect-ratio: 3.25 / 1;
+  width: 100%;
+  height: auto;
+}

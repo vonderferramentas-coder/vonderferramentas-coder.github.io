@@ -1,0 +1,306 @@
+/* =====================================================================
+   BUSCA do cabeçalho (assets/js/busca.js)
+   A barra amarela da busca nasce na lupa (efeito "wipe" circular) e cobre o menu; o painel desce logo abaixo do campo.
+   ===================================================================== */
+
+html.busca-aberta { overflow: hidden !important; scrollbar-gutter: stable; }
+html.busca-aberta body { overflow: hidden !important; scrollbar-gutter: auto; } /* só o html reserva o espaço da barra de rolagem; nos dois, o menu andava de lado */
+
+.busca {
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
+  z-index: 3000;
+}
+.busca[hidden] { display: none; }
+.busca.is-aberta { pointer-events: auto; }
+
+/* escurece a página abaixo do cabeçalho */
+.busca__fundo {
+  background: rgba(0, 0, 0, 0.38);
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  transition: opacity 0.3s ease 0.1s;
+}
+.busca.is-aberta .busca__fundo { opacity: 1; transition: opacity 0.45s ease 0.1s; }
+
+/* faixa amarela: abre/fecha em círculo a partir da lupa */
+.busca__barra {
+  background: var(--cor-amarelo);
+  box-sizing: border-box;
+  clip-path: circle(0 at var(--origem-x, 90%) 50%);
+  opacity: 0;
+  position: absolute;
+  transition: clip-path 0.5s cubic-bezier(0.65, 0, 0.35, 1) 0.14s, opacity 0.4s ease 0.08s; /* ao fechar, a faixa esmaece e o menu volta suave */
+}
+.busca.is-aberta .busca__barra {
+  clip-path: circle(160vmax at var(--origem-x, 90%) 50%);
+  opacity: 1;
+  transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.05s linear;
+}
+.busca__logo { display: block; position: absolute; }
+
+/* campo */
+.busca__form {
+  align-items: center;
+  border: 1px solid var(--cor-preto);
+  border-radius: 23px 23px 0 0; /* a base reta encaixa no painel branco */
+  box-sizing: border-box;
+  display: flex;
+  opacity: 0;
+  position: absolute;
+  transform: translateX(48px) scaleX(0.92);
+  transform-origin: right center;
+  transition: opacity 0.18s ease, transform 0.25s ease;
+}
+.busca.is-aberta .busca__form {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s ease 0.2s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+.busca__campo {
+  background: transparent;
+  border: 0;
+  box-sizing: border-box;
+  color: var(--cor-preto);
+  flex: 1;
+  font-family: var(--fonte);
+  font-weight: 300;
+  font-size: 22px;
+  font-style: italic;
+  height: 100%;
+  min-width: 0;
+  outline: none;
+  padding: 0 22px;
+}
+.busca__campo::placeholder { color: rgba(0, 0, 0, 0.55); opacity: 1; }
+.busca__icone {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: var(--cor-preto);
+  cursor: pointer;
+  display: flex;
+  height: 44px;
+  justify-content: center;
+  padding: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  width: 44px;
+}
+.busca__icone:hover { opacity: 0.65; }
+.busca__icone:focus-visible { outline: 2px solid var(--cor-preto); outline-offset: -4px; border-radius: 50%; }
+.busca__lupa { display: none; }
+.busca.tem-texto .busca__lupa { display: flex; }
+.busca__fechar { margin-right: 6px; }
+
+/* painel */
+.busca__painel {
+  background: #fffdf3;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+  max-height: calc(100vh - 150px);
+  opacity: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: absolute;
+  transform: translateY(-14px);
+  transition: opacity 0.15s ease, transform 0.2s ease;
+}
+.busca.is-aberta .busca__painel {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.4s ease 0.3s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+.busca__painel-interno { padding: 28px 36px 32px; }
+.busca__titulo-pequeno {
+  color: #8a8a8a;
+  font-family: var(--fonte);
+  font-weight: 300;
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+.busca__aviso { color: #555; font-family:var(--fonte);font-weight:300; font-size: 18px; margin: 0; }
+
+/* termos mais buscados */
+.busca__termos {
+  display: grid;
+  gap: 18px 28px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.busca__termo {
+  align-items: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+.busca__termo-pos {
+  align-items: center;
+  background: #d9d9d9;
+  border-radius: 7px;
+  color: var(--cor-preto);
+  display: flex;
+  flex: 0 0 auto;
+  font-family: var(--fonte);
+  font-weight: 700;
+  font-size: 16px;
+  font-style: italic;
+  height: 40px;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+  width: 40px;
+}
+.busca__termo-texto {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-weight: 300;
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.15;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.busca__termo:hover .busca__termo-pos,
+.busca__termo:focus-visible .busca__termo-pos { background: var(--cor-amarelo); }
+.busca .busca__termo,
+.busca .busca__termo:focus,
+.busca .busca__termo:focus-visible,
+.busca .busca__termo:active { box-shadow: none; outline: none; }
+.busca__termo:hover .busca__termo-texto { text-decoration: underline; }
+
+/* resultados */
+.busca__resultados { display: grid; gap: 28px 36px; grid-template-columns: 290px minmax(0, 1fr); }
+.busca__sugestoes { display: flex; flex-direction: column; gap: 4px; }
+.busca__sugestoes-titulo {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-weight: 700;
+  font-size: 21px;
+  font-style: italic;
+  margin: 0 0 12px;
+}
+.busca__sugestao {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-weight: 300;
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.2;
+  padding: 7px 0;
+  text-decoration: none;
+}
+.busca__sugestao:hover { text-decoration: underline; }
+.busca__produtos { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.busca__produto {
+  align-items: center;
+  background: var(--cor-branco);
+  border: 1px solid var(--cor-preto);
+  border-radius: 12px;
+  box-sizing: border-box;
+  color: inherit;
+  display: flex;
+  gap: 20px;
+  min-height: 72px;
+  padding: 6px 22px 6px 16px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.busca__produto:hover,
+.busca__produto:focus-visible { border-color: var(--cor-amarelo); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); outline: none; transform: translateX(3px); }
+.busca__produto-imagem { align-items: center; display: flex; flex: 0 0 auto; height: 60px; justify-content: center; width: 70px; }
+.busca__produto-imagem img { display: block; height: 100%; object-fit: contain; width: 100%; }
+.busca__produto-texto { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.busca__produto-nome {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--cor-preto);
+  display: -webkit-box;
+  font-family: var(--fonte);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow: hidden;
+}
+.busca__produto-codigo { color: var(--cor-cinza-apoio); font-family:var(--fonte); font-size: 15px; font-weight: 700; }
+.busca__todos {
+  align-self: flex-start;
+  color: var(--cor-cinza-apoio);
+  font-family: var(--fonte);
+  font-weight: 300;
+  font-size: 18px;
+  font-style: italic;
+  margin-top: 4px;
+  text-decoration: none;
+}
+.busca__todos:hover { color: var(--cor-preto); text-decoration: underline; }
+
+/* sem resultados */
+.busca__vazio { margin-bottom: 26px; }
+.busca__vazio-titulo { color: var(--cor-preto); font-family:var(--fonte);font-weight:700; font-size: 24px; font-style: italic; margin: 0 0 8px; }
+.busca__chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.busca__chip {
+  background: #f1efe4;
+  border: 0;
+  border-radius: 100px;
+  color: var(--cor-preto);
+  cursor: pointer;
+  font-family: var(--fonte);
+  font-weight: 300;
+  font-size: 18px;
+  font-style: italic;
+  padding: 8px 18px;
+  transition: background-color 0.2s ease;
+}
+.busca__chip:hover { background: var(--cor-amarelo); }
+
+@media (max-width: 1100px) {
+  .busca__termos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .busca__resultados { grid-template-columns: minmax(0, 1fr); }
+  .busca__sugestoes { flex-flow: row wrap; gap: 4px 20px; }
+  .busca__sugestoes-titulo { flex: 0 0 100%; margin-bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .busca__barra,
+  .busca.is-aberta .busca__barra,
+  .busca__form,
+  .busca.is-aberta .busca__form,
+  .busca__painel,
+  .busca.is-aberta .busca__painel,
+  .busca__fundo,
+  .busca.is-aberta .busca__fundo { transition-duration: 0.01s; transition-delay: 0s; }
+}
+
+/* botão da lupa no cabeçalho do celular (as duas versões do cabeçalho) */
+.cabecalho-movel__busca { background: none; border: 0; align-items: center; cursor: pointer; display: flex; height: 42px; justify-content: center; padding: 0; width: 42px; }
+.cabecalho-movel__busca:focus-visible { outline: 2px solid var(--cor-preto); outline-offset: 2px; border-radius: 50%; }
+img[src*="frame-69818"] { cursor: pointer; }
+
+@media (max-width: 900px) {
+  .busca__campo { font-size: 18px; padding: 0 16px; }
+  .busca__painel { max-height: calc(100vh - 110px); }
+  .busca__painel-interno { padding: 20px 18px 24px; }
+  .busca__termos { gap: 16px 12px; }
+  .busca__termo { gap: 12px; }
+  .busca__termo-texto { font-size: 18px; }
+  .busca__produto { gap: 12px; padding: 6px 14px 6px 10px; }
+  .busca__produto-imagem { width: 56px; }
+  .busca__sugestao:nth-of-type(n+4) { display: none; }
+}
+@media (max-width: 480px) {
+  .busca__termos { gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  .busca__termo-pos { height: 36px; width: 36px; font-size: 15px; }
+  .busca__termo-texto { font-size: 19px; }
+}

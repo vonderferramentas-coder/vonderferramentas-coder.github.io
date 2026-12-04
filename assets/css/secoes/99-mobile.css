@@ -1,0 +1,425 @@
+/* AJUSTES DO MOBILE DA HOME (até 600px) — segue o layout de 420px aprovado.
+   Fica por último de propósito: só sobrescreve o que muda no celular. */
+@media (max-width: 600px) {
+
+  /* ---------- DESTAQUE-LAVADORA: imagem em cima, texto e botão embaixo ---------- */
+  .destaque-lavadora {
+    gap: 0;
+    padding: 0 24px 40px;
+  }
+  .destaque-lavadora__imagem {
+    order: -1;
+    width: 100%;
+    margin-top: -78px;
+    position: relative;
+  }
+  .destaque-lavadora__conteudo {
+    gap: 14px;
+    padding: 16px 0 0;
+  }
+  .destaque-lavadora__titulo { font-size: 24px; line-height: 1.2; }
+  .destaque-lavadora__texto { font-size: 18px; }
+  .destaque-lavadora__botao {
+    display: flex;
+    font-size: 16px;
+    height: 44px;
+    padding: 0 24px;
+    width: 200px;
+  }
+  .destaque-lavadora__botao-movel { display: none; }
+
+  /* ---------- DIFERENCIAIS: cartões brancos em faixa que rola ---------- */
+  .diferenciais__faixa {
+    margin-top: -60px;
+    padding: 90px 0 24px;
+    justify-content: flex-start;
+  }
+  .diferenciais__lista {
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 16px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 0 30px;
+    scroll-padding: 0 30px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .diferenciais__lista::-webkit-scrollbar { display: none; }
+  .diferenciais__item {
+    background: var(--cor-branco);
+    border-radius: 16px;
+    box-sizing: border-box;
+    flex: 0 0 250px;
+    gap: 6px;
+    max-width: none;
+    min-width: 0;
+    padding: 16px;
+    scroll-snap-align: start;
+  }
+  .diferenciais__icone { height: 32px; width: 32px; }
+  .diferenciais__titulo { font-size: 22px; line-height: 1.15; }
+  .diferenciais__titulo .br-m { display: inline; }   /* títulos dos cartões sempre em duas linhas; a lista estica os cartões para a mesma altura */
+  .diferenciais__texto { font-size: 14px; line-height: 1.3; }
+
+  /* ---------- SUPORTE: três cartões cinza em faixa que rola ---------- */
+  .suporte { max-width: none; padding: 10px 0; }
+  .suporte__faixa {
+    flex-wrap: nowrap;
+    gap: 16px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 0 30px;
+    scroll-padding: 0 30px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .suporte__faixa::-webkit-scrollbar { display: none; }
+  .suporte__cartao {
+    background: var(--cor-cinza-cartao);
+    border-radius: 16px;
+    box-sizing: border-box;
+    flex: 0 0 250px;
+    gap: 14px;
+    max-width: none;
+    min-width: 0;
+    padding: 16px;
+    scroll-snap-align: start;
+  }
+  .suporte__titulo { font-size: 24px; line-height: 1.15; }
+  .suporte__texto { font-size: 14px; line-height: 1.3; }
+  .suporte__botao { font-size: 16px; height: 44px; padding: 0 16px; }
+}
+
+/* quebra de linha que só existe no celular */
+.br-m { display: none; }
+
+/* ---------- Bolinhas dos carrosséis: só aparecem no celular ---------- */
+.categorias__paginacao, .selecao__paginacao, .lancamentos__paginacao { display: none; }
+
+@media (max-width: 600px) {
+  .categorias__paginacao,
+  .selecao__paginacao,
+  .lancamentos__paginacao {
+    align-items: center;
+    display: flex;
+    gap: 7px;
+    justify-content: center;
+    position: static;
+    width: auto;
+    transform: none;
+  }
+  .categorias__paginacao { margin: 12px auto 0; }
+  .categorias__paginacao span,
+  .selecao__paginacao .swiper-pagination-bullet,
+  .lancamentos__paginacao span {
+    background: transparent;
+    border: 1px solid var(--cor-cinza-apoio);
+    border-radius: 50%;
+    cursor: pointer;
+    height: 9px;
+    margin: 0 !important;
+    opacity: 1;
+    width: 9px;
+  }
+  .categorias__paginacao span.is-ativo,
+  .selecao__paginacao .swiper-pagination-bullet-active,
+  .lancamentos__paginacao span.is-ativo {
+    background: var(--cor-preto-suave);
+    border-color: var(--cor-preto-suave);
+    box-shadow: 0 0 0 2px var(--cor-branco), 0 0 0 3px var(--cor-preto-suave);
+  }
+
+  /* ---------- Lavadora: sem invadir os cards de cima ---------- */
+  /* a imagem começa a 48px do bloco de cima; a caixa cinza começa 48px abaixo (96px no total), a lavadora sobrepõe a borda */
+  .destaque-lavadora {
+    background: linear-gradient(var(--cor-cinza-cartao), var(--cor-cinza-cartao)) no-repeat bottom / 100% calc(100% - 48px);
+  }
+  .destaque-lavadora__imagem { margin-top: 0; }
+
+  /* ---------- CATEGORIAS ---------- */
+  .categorias { gap: 20px; }
+  /* título "Ferramenta é [logo]": texto de 32px e logo com a base das letras (a 15% do fundo do SVG) sobre a mesma linha do texto */
+  .categorias__titulo { align-items: baseline; gap: 8px; }
+  .categorias__titulo-texto { font-size: 32px !important; line-height: 1.15 !important; }
+  .categorias__titulo-marca { max-width: none; position: relative; top: 7.25px; width: 136px; }
+  .categorias__cabecalho { gap: 10px; }
+  .categorias__descricao { font-size: 18px; line-height: 1.3; }
+  .categorias__card { height: 360px; width: 240px; }
+  .categorias__slide { width: 240px; }
+  .categorias__card-nome { font-size: 24px; bottom: 14px; }
+
+  /* ---------- SELEÇÃO ESPECIAL ---------- */
+  .selecao { padding: 0 30px; gap: 8px; }
+  .selecao__titulo { font-size: 32px; line-height: 1.15; }
+  .selecao__descricao { font-size: 18px; line-height: 1.3; text-wrap: balance; }
+  .selecao__carrossel {
+    display: grid;
+    grid-template-columns: 36px 1fr 36px;
+    align-items: center;
+    row-gap: 12px;
+  }
+  .selecao__viewport { grid-column: 1 / -1; grid-row: 1; }
+  .selecao__seta {
+    display: block;
+    grid-row: 2;
+    height: 36px;
+    position: static;
+    transform: none;
+    width: 36px;
+  }
+  .selecao__seta.is-anterior { grid-column: 1; }
+  .selecao__seta.is-proxima { grid-column: 3; }
+  .selecao__paginacao { grid-column: 2; grid-row: 2; }
+  .selecao__card { align-items: center; gap: 10px; padding: 12px 8px 14px; }
+  .selecao__card-imagem { height: 130px; }
+  .selecao__card-corpo { align-items: center; gap: 4px; text-align: center; }
+  .selecao__card-nome { font-size: 12px; line-height: 1.25; }
+  .selecao__card-codigo { font-size: 12px; }
+
+  /* ---------- LANÇAMENTOS: título, cards e depois setas + bolinhas ---------- */
+  .lancamentos { display: flex; flex-direction: column; align-items: center; padding-top: 8px; }
+  .lancamentos__intro, .lancamentos__intro-texto { display: contents; }
+  .lancamentos__titulo { font-size: 32px; line-height: 1.15; order: 0; text-align: center; margin: 0 0 16px; }
+  .lancamentos__viewport { order: 1; padding: 0; }
+  .lancamentos__setas {
+    align-items: center;
+    justify-content: space-between;
+    margin: 12px 0 0;
+    order: 2;
+    padding: 0 30px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .lancamentos__seta img { height: 36px; width: 36px; }
+  .lancamentos__botao, .lancamentos__rodape { display: none; }
+  .lancamentos__viewport .swiper-slide { height: 349px; width: 284px; }
+  .lancamentos__slide { width: 284px; }
+  .lancamentos__card { height: 349px; }
+  .lancamentos__viewport .swiper-slide:has(~ .swiper-slide-active) .lancamentos__card {
+    filter: none;
+    height: 349px;
+    margin-top: 0;
+    opacity: 1;
+    transform: none;
+  }
+  .lancamentos__card-titulo { font-size: 18px; }
+  .lancamentos__card-texto { font-size: 12px; }
+  .lancamentos__card-link { font-size: 14px; }
+
+  /* ---------- VITRINE: cada slide é uma caixa de 284 × 350 com a própria imagem de celular ---------- */
+  .home .vitrine__cabecalho { padding: 0 24px; }
+  .home .vitrine__titulo { font-size: 32px; line-height: 1.15; text-align: center; }
+  .vitrine__slide { height: 350px; width: 284px; }
+  .vitrine__card, .vitrine__card picture { display: block; height: 350px; width: 284px; }
+  .home .vitrine__imagem { border-radius: var(--raio-card); height: 350px; object-fit: cover; width: 284px; }
+
+  /* ---------- BANNER-FINAL: imagem maior que a tela, centralizada (as pontas saem do quadro) ---------- */
+  .home .banner-final { margin-bottom: -24px; overflow: hidden; position: relative; z-index: 0; }  /* fica por trás da newsletter: os cantos arredondados dela mostram a imagem, não o fundo branco */
+  .home .banner-final__imagem { flex: none; max-width: none; width: 125%; }  /* um pouco maior que a tela, centralizada */
+  .newsletter { position: relative; z-index: 1; }
+}
+
+/* ---------- BLOG: título, faixa de cards, bolinhas e [seta] Ver tudo [seta] ---------- */
+.blog__paginacao { display: none; }
+
+@media (max-width: 600px) {
+  .blog {
+    align-items: center;
+    display: grid;
+    gap: 14px 0;
+    grid-template-columns: 36px 1fr 36px;
+    padding: 0;
+  }
+  .blog__cabecalho, .blog__carrossel { display: contents; }
+  .blog__titulo { font-size: 32px; grid-column: 1 / -1; grid-row: 1; line-height: 1.15; text-align: center; }
+  .blog__viewport {
+    gap: 10px;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    padding: 0 30px;
+    scroll-padding: 0 30px;
+    scroll-snap-type: x mandatory;
+  }
+  .blog__card { flex: 0 0 284px; height: 350px; scroll-snap-align: start; width: 284px; }
+  .blog__paginacao {
+    align-items: center;
+    display: flex;
+    gap: 7px;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+  }
+  .blog__paginacao span {
+    border: 1px solid var(--cor-cinza-apoio);
+    border-radius: 50%;
+    height: 9px;
+    width: 9px;
+  }
+  .blog__paginacao span.is-ativo { background: var(--cor-preto-suave); border-color: var(--cor-preto-suave); box-shadow: 0 0 0 2px var(--cor-branco), 0 0 0 3px var(--cor-preto-suave); }
+  .blog__seta { display: block; grid-row: 4; height: 36px; position: static; transform: none; width: 36px; }
+  .blog__seta.is-anterior { grid-column: 1; margin-left: 30px; }
+  .blog__seta.is-proxima { grid-column: 3; margin-right: 30px; justify-self: end; }
+  .blog__todos { font-size: 16px; grid-column: 2; grid-row: 4; height: 44px; justify-self: center; width: 200px; }
+  .blog__card-titulo { font-size: 16px; }
+  .blog__card-texto { font-size: 12px; }
+  .blog__card-link { font-size: 14px; }
+}
+
+/* ---------- PRODUTO-DESTAQUE ---------- */
+@media (max-width: 600px) {
+  /* a foto é quadrada (1400 × 1400): usa a proporção real, com 360 × 360 centralizada */
+  .produto-destaque .produto-destaque__imagem { aspect-ratio: 1 / 1; height: auto; margin: 0 auto !important; max-width: 100%; width: 360px; }
+  .produto-destaque__titulo { font-size: 32px; line-height: 1.15; }
+  .produto-destaque__titulo br { display: none; }
+  .produto-destaque__descricao { font-size: 18px; line-height: 1.3; }
+  .produto-destaque__botao { height: 44px; margin: 0 auto; width: 250px; }
+  .produto-destaque__botao-texto { font-size: 16px; }
+
+  /* REDES: as regras de celular ficam em css/secoes/12-redes.css (módulo único) */
+}
+
+/* ---------- NEWSLETTER ---------- */
+@media (max-width: 600px) {
+  .newsletter__titulo { margin: 0; text-align: left; }
+}
+
+/* ---------- PADRÃO DOS CARROSSÉIS: setas 36px, bolinhas centralizadas na mesma linha, 14px abaixo do carrossel ---------- */
+@media (max-width: 600px) {
+  .selecao__seta,
+  .blog__seta,
+  .lancamentos__seta {
+    box-sizing: border-box;
+    flex: none;
+    height: 36px;
+    min-width: 0;
+    padding: 0;
+    width: 36px;
+  }
+  .selecao__seta,
+  .blog__seta,
+  .lancamentos__seta img {
+    display: block;
+    height: 36px;
+    object-fit: contain;
+    width: 36px;
+  }
+  .lancamentos__seta { background: none; border: 0; }
+  .categorias__paginacao { margin: 14px auto 0; }
+  .selecao__carrossel { row-gap: 14px; }
+  .lancamentos__setas { margin: 14px 0 0; }
+  .blog { gap: 14px 0; }
+  .blog__paginacao { margin-top: -6px; }
+}
+
+/* As setas de Seleção e Blog têm margem interna (círculo de 33 dentro de 53); a ampliação deixa o círculo com 36px, igual ao Lançamentos */
+@media (max-width: 600px) {
+  .selecao__seta, .blog__seta { transform: scale(1.606); }
+}
+
+/* bolinhas do carrossel de categorias (Abrasivos, Construção Civil…): removidas a pedido */
+.categorias__paginacao { display: none !important; }
+
+/* ---------- Celular: cards que não estão em foco ficam mais claros (Lançamentos, Blog e Redes sociais) ---------- */
+@media (max-width: 600px) {
+  .lancamentos__slide,
+  .blog__card { transition: opacity 0.35s ease; }
+  .lancamentos__slide:not(.swiper-slide-active),
+  .blog__card:not(.is-foco) { opacity: 0.5; }
+}
+
+/* =====================================================================
+   REGRA DOS 8 — espaçamentos VERTICAIS (padding, margin e gap) em múltiplos de 8, no celular.
+   Arredondado para o múltiplo mais próximo (empate sobe: 12 → 16, 20 → 24, 28 → 32). Fica por último de propósito.
+   Não mexe em larguras, alturas fixas, espaços horizontais nem em folgas de 4 px entre linhas de texto.
+   ===================================================================== */
+@media (max-width: 600px) {
+  .alerta__botao { padding-top: 37px; padding-bottom: 3px; }  /* centraliza o conteúdo na faixa cinza visível (70→110px) */
+  .alerta__texto p { margin-bottom: 16px; }
+
+  .categorias { row-gap: 24px; }
+  .categorias__cabecalho { row-gap: 8px; }
+  .categorias__viewport .swiper { padding-top: 16px; padding-bottom: 0; }
+
+  .selecao__carrossel { row-gap: 16px; }
+  .selecao__card { padding-top: 16px; padding-bottom: 16px; row-gap: 8px; }
+
+  .destaque-lavadora__conteudo { row-gap: 16px; }
+
+  .lancamentos__setas { margin-top: 16px; }
+  .lancamentos__card-conteudo { row-gap: 16px; }
+
+  .diferenciais__faixa { margin-top: -64px; padding-top: 88px; }
+  .diferenciais__item { row-gap: 8px; }
+
+  .blog { row-gap: 16px; }
+  .blog__paginacao { margin-top: -8px; }
+  .blog__todos { padding-top: 16px; padding-bottom: 16px; }
+  .blog__card-conteudo { padding-top: 24px; padding-bottom: 24px; row-gap: 8px; }
+
+  .produto-destaque { row-gap: 8px; }
+  .produto-destaque .produto-destaque__figura { align-items: center; row-gap: 8px; }
+  .produto-destaque .produto-destaque__texto { row-gap: 32px; }
+  .produto-destaque .produto-destaque__botao { padding-top: 16px; padding-bottom: 16px; }
+
+  .suporte { padding-top: 8px; padding-bottom: 8px; row-gap: 8px; }
+  .suporte__cartao { row-gap: 16px; }
+}
+
+/* =====================================================================
+   ESPAÇAMENTO ENTRE BLOCOS (celular) — 48 px entre seções · 8 px entre textos · 24 px entre texto e bloco que não é texto
+   Fica por último de propósito. Entre dois blocos que não são texto (ex.: carrossel → setas) vale o que já existia.
+   ===================================================================== */
+@media (max-width: 600px) {
+  /* entre seções */
+  .home { gap: 48px; }
+  .alerta { margin-bottom: -48px; }                          /* o banner continua colado no alerta */
+  .home .vitrine__swiper { margin-top: -24px; }              /* título da vitrine → carrossel é texto → bloco: 24 */
+  .suporte { padding-top: 0; padding-bottom: 0; }
+  .produto-destaque .produto-destaque__texto { padding-top: 0; padding-bottom: 0; }
+
+  /* título/subtítulo → bloco: 24 · texto → texto: 8 */
+  .selecao__carrossel { margin-top: 16px; }                  /* 8 do gap da seção + 16 */
+  .lancamentos__titulo { margin-bottom: 24px; }
+  .blog__titulo { margin-bottom: 8px; }                      /* + 16 da grade */
+
+  /* dentro de cartões e blocos */
+  .selecao__card { row-gap: 24px; }                          /* imagem → nome */
+  .selecao__card-corpo { row-gap: 8px; }                     /* nome → código */
+  .destaque-lavadora__conteudo { padding-top: 24px; row-gap: 8px; }
+  .destaque-lavadora__botao { margin-top: 16px; }            /* texto → botão: 8 + 16 */
+  .lancamentos__card-conteudo { row-gap: 8px; }
+  .diferenciais__icone { margin-bottom: 16px; }              /* ícone → título: 8 + 16 */
+  .produto-destaque .produto-destaque__texto { row-gap: 8px; }
+  .produto-destaque__botao { margin-top: 16px; }
+  .suporte__cartao { row-gap: 8px; }
+  .suporte__texto { margin-bottom: 16px; }                   /* texto → botão: no mínimo 24 */
+}
+
+/* =====================================================================
+   BOTÕES DOS DESTAQUES (celular) — os dois com 200 × 48 px, centralizados
+   ===================================================================== */
+@media (max-width: 600px) {
+  .destaque-lavadora .destaque-lavadora__botao,
+  .produto-destaque .produto-destaque__botao {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    height: 48px;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0;
+    width: 200px;
+  }
+}
+
+/* =====================================================================
+   VITRINE (celular) — sombra por trás da imagem
+   A sombra fica no card (o recorte arredondado da imagem não a corta). O Swiper tem overflow: hidden,
+   então ganha folga em cima e embaixo, compensada com margem negativa para não mudar o espaçamento da seção.
+   ===================================================================== */
+@media (max-width: 600px) {
+  .home .vitrine__swiper { margin-bottom: -32px; margin-top: -48px; padding: 24px 0 32px; }
+  .vitrine__card { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); }
+}

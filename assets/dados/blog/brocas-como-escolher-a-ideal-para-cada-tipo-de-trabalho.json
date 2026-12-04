@@ -1,0 +1,178 @@
+{
+    "slug":  "brocas-como-escolher-a-ideal-para-cada-tipo-de-trabalho",
+    "categoria":  "Tecno FG",
+    "titulo":  "Brocas: como escolher a ideal para cada tipo de trabalho",
+    "tituloCurto":  "Brocas: como escolher...",
+    "subtitulo":  "Conheça qual broca usar em cada material e evite erros na perfuração,",
+    "data":  "2026-07-23",
+    "resumo":  "garantindo mais precisão, segurança e eficiência no trabalho.",
+    "blocos":  [
+                   {
+                       "tipo":  "p",
+                       "html":  "garantindo mais precisão, segurança e eficiência no trabalho."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Em vermelho estão as substituições feitas pela equipe Comercial, no final do processo de validação de produtos."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Escolher a broca correta é um dos fatores mais importantes para garantir precisão, segurança e eficiência na perfuração. Com a variedade de materiais e aplicações disponíveis no mercado, entender as diferenças entre cada tipo evita danos à ferramenta, desperdício de material e até acidentes durante o uso."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Para qualquer perfuração — seja em madeira, metal, concreto ou materiais mais delicados — três elementos são essenciais: uma furadeira adequada, a broca correta e o conhecimento sobre sua aplicação."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Antes de iniciar o trabalho, é fundamental avaliar três pontos: qual material será perfurado, qual o diâmetro do furo desejado e qual a profundidade necessária. Essas informações ajudam na escolha da broca ideal e garantem um resultado mais preciso."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "O mercado atualmente oferece diversas soluções em ferramentas de perfuração. No portfólio da Ferramentas Gerais, você encontra brocas multiuso, brocas escalonadas, kits completos, encaixes SDS modernos, além de revestimentos como titânio e cobalto e outras tecnologias de alta performance."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Com uma linha ainda mais abrangente, a Ferramentas Gerais disponibiliza opções especializadas e produtos profissionais que atendem diferentes necessidades de aplicação, garantindo mais eficiência, precisão e produtividade no dia a dia."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Para facilitar sua rotina e dar mais agilidade às suas compras, acesse nosso e-commerce ou visite uma de nossas lojas e encontre tudo o que precisa em um só lugar."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Brocas para madeira"
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Indicadas para trabalhos em madeira maciça, MDF, compensados e derivados."
+                   },
+                   {
+                       "tipo":  "ul",
+                       "itens":  [
+                                     "Broca três pontas: ideal para perfurações precisas em madeira. Possui ponta guia central que facilita o início do furo e reduz o deslizamento.",
+                                     "Broca chata: utilizada para furos mais largos em madeira e painéis. Muito comum em instalações elétricas e montagens.",
+                                     "Broca serpentina: indicada para perfurações profundas e rápidas, especialmente em madeiras mais densas.",
+                                     "Brocas Forstner (nova geração): muito utilizadas em marcenaria de precisão, permitem furos limpos e com acabamento superior.",
+                                     "Kits de brocas para madeira: conjuntos com diferentes diâmetros para maior versatilidade em serviços diversos."
+                                 ]
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Brocas para metal"
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Projetadas para perfuração de aço, alumínio, chapas metálicas e ligas diversas."
+                   },
+                   {
+                       "tipo":  "ul",
+                       "itens":  [
+                                     "Broca de aço rápido (HSS): indicada para uso geral em metais. Possui canais que facilitam a remoção do cavaco durante a perfuração.",
+                                     "Broca com revestimento de titânio: oferece maior resistência ao desgaste e reduz o aquecimento durante o uso.",
+                                     "Broca de cobalto: recomendada para metais mais duros e aplicações industriais.",
+                                     "Broca escalonada (step drill): ideal para ampliar furos em chapas metálicas com precisão e acabamento limpo.",
+                                     "Kits para metal: conjuntos com diferentes medidas para aplicações variadas."
+                                 ]
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Brocas para concreto, alvenaria e pedra"
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Indicadas para materiais de alta resistência como concreto, tijolos, blocos e pedras."
+                   },
+                   {
+                       "tipo":  "ul",
+                       "itens":  [
+                                     "Broca de vídea (metal duro): possui ponta reforçada em formato de seta, ideal para uso com função impacto.",
+                                     "Brocas SDS Plus: encaixe rápido e seguro para marteletes leves, garantindo maior transmissão de força.",
+                                     "Brocas SDS Max: voltadas para equipamentos mais robustos e aplicações pesadas.",
+                                     "Brocas multiuso (nova geração): permitem perfurar diferentes materiais com mais versatilidade em obras."
+                                 ]
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Brocas para grandes furos"
+                   },
+                   {
+                       "tipo":  "ul",
+                       "itens":  [
+                                     "Serra copo: indicada para furos de grande diâmetro em madeira, metal, plástico, drywall e cerâmica.",
+                                     "Serra copo diamantada: utilizada em materiais mais duros como porcelanato, mármore e granito.",
+                                     "Kits de serra copo: conjuntos com diversas medidas para instalação elétrica, hidráulica e manutenção."
+                                 ]
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Brocas para vidro e materiais delicados"
+                   },
+                   {
+                       "tipo":  "ul",
+                       "itens":  [
+                                     "Broca diamantada: ideal para vidro, porcelanato e cerâmica. Proporciona corte preciso e reduz o risco de trincas."
+                                 ]
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Disponíveis em versões para furos pequenos e maiores, dependendo da aplicação."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Dicas importantes de segurança e uso"
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Utilize sempre EPIs, como luvas e óculos de proteção."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Certifique-se de que a ferramenta esteja desligada antes de trocar a broca."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Em metais e concreto, o aquecimento é natural — evite contato direto após o uso."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Utilize lubrificação ao perfurar metais para aumentar a vida útil da broca."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Brocas para madeira e metal não devem ser utilizadas na função impacto."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Sempre escolha a broca adequada ao material para evitar danos à ferramenta e ao usuário."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "A escolha correta da broca faz toda a diferença na qualidade do trabalho e na durabilidade dos equipamentos. Com um portfólio cada vez mais completo, é possível encontrar soluções específicas para cada aplicação — desde pequenos reparos até usos profissionais intensivos."
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Gostou do conteúdo? Aprofunde seus conhecimentos com outras sugestões relacionadas:"
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Broca Escalonada: o que é e para que serve?"
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "https://conecta.fg.com.br/saiba-mais-sobre-broca-escalonada/"
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Qual a diferença de uma furadeira com ou sem impacto?"
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "https://conecta.fg.com.br/qual-a-diferenca-de-uma-furadeira-com-ou-sem-impacto/"
+                   },
+                   {
+                       "tipo":  "p",
+                       "html":  "Parte inferior do formulário"
+                   }
+               ]
+}

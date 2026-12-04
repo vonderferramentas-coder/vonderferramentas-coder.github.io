@@ -1,0 +1,191 @@
+/* CATEGORIAS */
+.categorias {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;  /* desktop: topo → carrossel = 24px, vem direto do gap (sem margem negativa) */
+  width: 100%;
+}
+@media (max-width: 600px) {
+  .categorias {
+    gap: 28px;
+  }
+}
+.categorias__topo {
+  width: 100%;
+  max-width: 1228px;
+  padding: 0px 24px;
+  box-sizing: border-box;
+}
+.categorias__cabecalho {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+.categorias__titulo {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.categorias__titulo-texto {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 45px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0px;
+  line-height: normal;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .categorias__titulo-texto {
+    font-size: 32px;
+  }
+}
+.categorias__titulo-marca {
+  width: 196px;
+  max-width: 40vw;
+}
+/* desktop: "Ferramenta é" (54px) e a logo ficam colados (8px) e apoiados na mesma linha de base, como uma frase só.
+   A base das letras do SVG fica a ~15% do fundo da imagem; o top desce a logo esses 15% para a base cair na linha do texto. */
+@media (min-width: 601px) {
+  .categorias__titulo { align-items: baseline; gap: 8px; }
+  .categorias__titulo-texto { font-size: 54px; }
+  .categorias__titulo-marca { position: relative; top: 10.4px; }
+  .categorias__descricao { text-wrap: balance; }  /* 2 linhas com quantidade de texto parecida */
+}
+.categorias__descricao {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: 0px;
+  line-height: normal;
+  margin: 0px;
+  text-align: center;
+  max-width: 760px;
+}
+@media (max-width: 600px) {
+  .categorias__descricao {
+    font-size: 18px;
+  }
+}
+.categorias__carrossel {
+  position: relative;
+  width: 100%;
+}
+/* desktop: o respiro de 12px do swiper em cima é zerado: topo do viewport e do card central coincidem, a 24px do subtítulo (gap do .categorias) */
+@media (min-width: 601px) {
+  .categorias .categorias__viewport .swiper { padding-top: 0; }
+}
+.categorias__seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  z-index: 2;
+  transition: opacity 0.2s;
+}
+.categorias__seta:hover {
+  opacity: 0.7;
+}
+.categorias__seta.is-anterior {
+  left: calc(50% - 446px);   /* desktop: encostada nos cards laterais, ~24px da borda deles */
+}
+.categorias__seta.is-proxima {
+  right: calc(50% - 446px);
+}
+@media (max-width: 900px) {
+  .categorias__seta {
+    display: none;
+  }
+}
+.categorias__viewport {
+  width: 100%;
+}
+.categorias__viewport .swiper {
+  padding: 12px 0 0;
+}
+.categorias__card {
+  display: block;
+  text-decoration: none;
+  position: relative;
+  width: 260px;
+  height: 550px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+/* Cards laterais ficam "esmaecidos" por um véu branco opaco, e não transparentes (não mostram o card de trás) */
+.categorias__card {
+  opacity: 1 !important;
+}
+.categorias__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cor-branco);
+  opacity: var(--veu, 0);
+  pointer-events: none;
+  transition-property: opacity;
+  transition-duration: inherit; /* o véu esmaece junto com o movimento do carrossel */
+}
+@media (max-width: 600px) {
+  .categorias__card {
+    width: 208px;
+    height: 349px;
+  }
+}
+.categorias__card-imagem {
+  position: absolute;
+  inset: 0px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.categorias__card-nome {
+  backdrop-filter: blur(30px) brightness(100%);
+  background-color: rgba(14, 14, 14, 0.6);
+  border-radius: 100px;
+  bottom: 22px;
+  color: var(--cor-branco);
+  font-family: var(--fonte);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 700;
+  left: 50%;
+  /* padrão: 200x72, texto centralizado na horizontal e na vertical */
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  height: 72px;
+  justify-content: center;
+  padding: 0 16px;
+  position: absolute;
+  text-align: center;
+  transform: translateX(-50%);
+  width: 200px;
+  line-height: 1.1;
+}
+@media (max-width: 600px) {
+  .categorias__card-nome {
+    font-size: 24px;
+  }
+}
+
+
+/* Carrossel em leque (efeito "carousel" feito em carrosseis.js) */
+.categorias__swiper {
+  position: relative;
+  margin: 0 auto;
+  max-width: 100%;
+  overflow: hidden;
+}
+.categorias__slide {
+  position: relative;
+  width: 260px;
+}

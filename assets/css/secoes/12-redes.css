@@ -1,0 +1,236 @@
+/* REDES */
+.redes {
+  align-items: center;
+  background-color: var(--cor-cinza-cartao);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;  /* título → links → posts */
+  width: 100%;
+  padding: 48px 24px;
+  box-sizing: border-box;
+}
+@media (max-width: 600px) {
+  .redes {
+    padding: 48px 20px;
+    gap: 32px;
+  }
+}
+.redes__titulo {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 45px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0px;
+  line-height: normal;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .redes__titulo {
+    font-size: 32px;
+  }
+}
+.redes__links {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+@media (max-width: 600px) {
+  .redes__links {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+  }
+}
+.redes__posts {
+  align-items: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  justify-content: center;
+  width: 100%;
+  max-width: 1212px;
+}
+.redes__post {
+  display: flex;
+  flex: 1 1 280px;
+  flex-direction: column;
+  max-width: 286px;
+  min-width: 260px;
+  background-color: var(--cor-branco);
+  border-radius: 15px;
+  overflow: hidden;
+}
+.redes__post-imagem {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+.redes__post-midia { position: relative; display: block; }
+.redes__post-midia video { display: block; width: 100%; }
+.redes__post-midia { overflow: hidden; }
+.redes__post-midia--yt { background: var(--cor-preto); }
+.redes__post-midia--yt > .redes__post-imagem { display: block; width: 100%; }
+/* player 9:16 maior que o card, centralizado: o card corta o título, o logo e os controles do YouTube */
+.redes__post-yt {
+  position: absolute; left: -3%; top: 50%; width: 106%; aspect-ratio: 9 / 16; transform: translateY(-50%); border: 0;
+  pointer-events: none;   /* o clique abre o link do post */
+}
+.redes__post-pausa {
+  position: absolute; right: 56px; bottom: 10px;
+  width: 38px; height: 38px; border: 0; border-radius: 50%;
+  background: rgba(0, 0, 0, .65) center / 18px no-repeat;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><rect x='6' y='5' width='4' height='14' rx='1'/><rect x='14' y='5' width='4' height='14' rx='1'/></svg>");
+  cursor: pointer;
+}
+.redes__post-pausa.is-pausado {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M8 5v14l11-7z'/></svg>");
+}
+.redes__post-som {
+  position: absolute; right: 10px; bottom: 10px;
+  width: 38px; height: 38px; border: 0; border-radius: 50%;
+  background: rgba(0, 0, 0, .65) center / 20px no-repeat;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 5 6 9H2v6h4l5 4z' fill='white'/><path d='m22 9-6 6M16 9l6 6'/></svg>");
+  cursor: pointer;
+}
+.redes__post-som.is-ligado {
+  background-color: #FFC400;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11 5 6 9H2v6h4l5 4z' fill='black'/><path d='M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14'/></svg>");
+}
+.redes__post-rodape {
+  align-items: center;
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 14px 18px;
+}
+.redes__post-perfil {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  width: 100%;
+}
+.redes__post-avatar {
+  height: 28px;
+  width: auto;
+}
+.redes__post-usuario {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.redes__post-icone {
+  height: 20px;
+  width: auto;
+}
+.redes__post-texto {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 16px;
+  font-weight: 300;
+  letter-spacing: 0px;
+  line-height: 1.4;
+  margin: 0px;
+  text-align: center;
+}
+
+
+/* ---------- Abas das redes (Instagram, Facebook, LinkedIn, YouTube) ----------
+   A aba ativa é um botão preto com o nome. Na troca de rede, o preto "se divide" (mitose):
+   uma gota sai da aba antiga e vai até a nova (efeito de gota/goo feito pelo redes-sociais.js).
+   --nome (largura do texto) é calculada pelo JS; --extra = padding + espaço + ícone da aba ativa. */
+.redes__links { --extra: 80px; position: relative; }
+.redes__goo { filter: url(#redes-goo); inset: 0; pointer-events: none; position: absolute; z-index: 0; }
+.redes__goo i { background: var(--cor-preto); border-radius: 100px; display: none; position: absolute; }
+.redes__links.is-animando .redes__goo i { display: block; }
+
+.redes__aba {
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 100px;
+  cursor: pointer;
+  display: flex;
+  height: 50px;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+  transition: width 0.6s cubic-bezier(0.65, 0, 0.35, 1), padding 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  width: 50px;
+  z-index: 1;
+}
+.redes__aba:hover:not(.is-ativa) { transform: translateY(-2px); }
+.redes__aba-nome {
+  color: var(--cor-amarelo);
+  font-family: var(--fonte);
+  font-size: 20px;
+  font-weight: 700;
+  margin-right: 0;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-width 0.6s cubic-bezier(0.65, 0, 0.35, 1), margin 0.6s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.35s;
+  white-space: nowrap;
+}
+.redes__aba-icone { border-radius: 50%; flex: none; height: 50px; object-fit: contain; transition: width 0.6s, height 0.6s; width: 50px; }
+.redes__aba.is-ativa { padding: 0 8px 0 28px; width: calc(var(--nome, 90px) + var(--extra)); }
+.redes__aba.is-ativa .redes__aba-nome { margin-right: 10px; max-width: var(--nome, 90px); opacity: 1; transition-delay: 0s, 0s, 0.2s; }
+.redes__aba.is-ativa .redes__aba-icone { height: 34px; width: 34px; }
+/* parado (sem animação): o preto vem do próprio botão */
+.redes__links:not(.is-animando) .redes__aba.is-ativa { background-color: var(--cor-preto); }
+
+@media (prefers-reduced-motion: reduce) {
+  .redes__aba, .redes__aba-nome, .redes__aba-icone { transition: none; }
+}
+
+/* ---------- Cartões de post (imagem 4:5 = 1080×1350, legenda à esquerda) ---------- */
+.redes__post { color: inherit; text-decoration: none; }
+.redes__post-imagem { aspect-ratio: 4 / 5; border-radius: 15px; display: block; }
+.redes__post-rodape { align-items: flex-start; }
+.redes__post-perfil { justify-content: flex-start; }
+.redes__post-icone { height: 30px; }
+.redes__post-texto { text-align: left; }
+.redes__vazio { color: var(--cor-cinza-texto); font-family:var(--fonte);font-weight:300; font-size: 20px; margin: 24px 0; text-align: center; width: 100%; }
+
+/* Módulo único (assets/modulos/redes.html): o wrapper some do layout; enquanto o HTML não chega, reserva a altura para não pular */
+.redes-modulo { display: contents; }
+.redes-modulo:empty { display: block; min-height: 749px; width: 100%; }
+
+/* Celular */
+@media (max-width: 600px) {
+  .redes-modulo:empty { min-height: 704px; }
+  .redes { gap: 16px; padding: 40px 0; }
+  .redes__titulo { font-size: 32px; line-height: 1.15; max-width: 280px; text-align: center; margin-bottom: 8px; }
+  .redes__links { gap: 10px; --extra: 56px; }
+  .redes__aba { height: 34px; width: 34px; }
+  .redes__aba-icone { height: 34px; width: 34px; }
+  .redes__aba.is-ativa { padding: 0 6px 0 16px; }
+  .redes__aba-nome { font-size: 14px; }
+  .redes__aba.is-ativa .redes__aba-nome { margin-right: 10px; }
+  .redes__aba.is-ativa .redes__aba-icone { height: 24px; width: 24px; }
+  .redes__posts {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 0 70px;
+    scroll-padding: 0 70px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    width: 100%;
+  }
+  .redes__posts::-webkit-scrollbar { display: none; }
+  .redes__post { flex: 0 0 280px; max-width: none; scroll-snap-align: start; transition: opacity 0.35s ease; width: 280px; }
+  .redes__post:not(.is-foco) { opacity: 0.5; }   /* o card em foco é marcado por carrosseis-foco.js */
+  .redes__post-usuario { font-size: 16px; line-height: 24px; }
+  .redes__post-texto { font-size: 14px; line-height: 1.15; }
+  .redes__post-rodape { padding-bottom: 16px; row-gap: 16px; }
+}

@@ -1,0 +1,31 @@
+/* =====================================================================
+   TOKENS — fonte, cores e medidas do site (documentação completa em DESIGN.md)
+   Carregado antes de qualquer outro CSS, em todas as páginas.
+   Para regras novas, use estas variáveis em vez de repetir o valor.
+   O padrão do celular (--m-*) fica em mobile-padrao.css.
+   ===================================================================== */
+:root {
+  /* ---------- Fonte ---------- */
+  --fonte: "Roboto Condensed", sans-serif;
+
+  /* ---------- Cores da marca ---------- */
+  --cor-amarelo: #f6be00;          /* botões, ícones, destaques */
+  --cor-amarelo-link: #fdc700;     /* links do rodapé e da newsletter */
+  --cor-preto: #000000;            /* texto e botões */
+  --cor-preto-suave: #0e0e0e;      /* barra superior, rodapé */
+  --cor-branco: #ffffff;
+
+  /* ---------- Cinzas ---------- */
+  --cor-cinza-cartao: #f2f2f2;     /* fundo de cartões (Marketplaces, Suporte, sanfonas, Redes) */
+  --cor-cinza-carregando: #e4e4e4; /* fundo da miniatura enquanto carrega */
+  --cor-cinza-texto: #333333;      /* texto secundário */
+  --cor-cinza-apoio: #555a57;      /* códigos, placeholders, legendas */
+
+  /* ---------- Medidas ---------- */
+  --largura-conteudo: 1248px;      /* miolo útil, centralizado */
+  --largura-container: 1296px;     /* max-width do container (miolo + 24px de cada lado) */
+  --raio-botao: 100px;             /* botão em pílula */
+  --raio-card: 15px;               /* fotos e vídeos (cartões cinza grandes: 16–20px) */
+  --espaco-secoes: 64px;           /* entre seções, desktop (celular: 48px) — gap do .home */
+  --transicao-card: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,103 @@
+/* =====================================================================
+   POLÍTICA DE PRIVACIDADE — página de texto longo (politica-de-privacidade.html)
+   Cabeçalho, newsletter e rodapé usam os mesmos arquivos da Home.
+   Trilha, título e texto seguem o padrão das demais páginas (DESIGN.md): título em 700 itálico, texto em 300.
+   ===================================================================== */
+.privacidade {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: var(--largura-container);
+  padding: 40px 24px var(--espaco-secoes);
+  width: 100%;
+}
+
+.privacidade__trilha { color: #222; font-family: var(--fonte); font-size: 18px; font-weight: 300; margin: 0 0 40px; }
+.privacidade__trilha a { color: inherit; text-decoration: none; }
+.privacidade__trilha a:hover { text-decoration: underline; }
+.privacidade__trilha span { font-weight: 700; }
+
+.privacidade__titulo {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 50px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+.privacidade__subtitulo {
+  color: var(--cor-cinza-texto);
+  font-family: var(--fonte);
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.3;
+  margin: 0 0 48px;
+}
+
+/* texto corrido ocupa toda a largura do miolo (alinhado com trilha e título) */
+.privacidade__texto { color: var(--cor-preto); font-family: var(--fonte); font-size: 20px; font-weight: 300; line-height: 1.5; }
+.privacidade__texto p { margin: 0 0 16px; }
+.privacidade__texto a { color: var(--cor-preto); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.privacidade__texto a:hover { background: var(--cor-amarelo); text-decoration-color: transparent; }
+
+.privacidade__secao {
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 56px 0 20px;
+  scroll-margin-top: 120px;
+}
+
+/* definições: o termo em destaque */
+.privacidade__def { margin-bottom: 12px; }
+.privacidade__def strong { font-weight: 700; }
+
+/* listas (a), (b)… — a letra já vem no texto, então sem marcador */
+.privacidade__lista { list-style: none; margin: 0 0 16px; padding: 0; }
+.privacidade__lista li { margin: 0 0 8px 24px; padding-left: 26px; text-indent: -26px; }  /* recuo deslocado: a 2ª linha alinha com o texto, não com a letra */
+.privacidade__lista li:last-child { margin-bottom: 0; }
+
+/* tabela "Por que coletamos? / Quais dados são coletados?" em cartão cinza */
+.privacidade__tabela { background: var(--cor-cinza-cartao); border-radius: 20px; margin: 8px 0 24px; overflow: hidden; }
+.privacidade__tabela table { border-collapse: collapse; width: 100%; }
+.privacidade__tabela th {
+  background: var(--cor-preto-suave);
+  color: var(--cor-amarelo);
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 700;
+  padding: 16px 24px;
+  text-align: left;
+  width: 50%;
+}
+.privacidade__tabela td { border-top: 1px solid #dcdcdc; font-size: 18px; padding: 16px 24px; vertical-align: top; }
+.privacidade__tabela tbody tr:first-child td { border-top: 0; }
+
+@media (max-width: 900px) {
+  .privacidade__titulo { font-size: 42px; }
+  .privacidade__subtitulo { font-size: 20px; }
+  .privacidade__texto { font-size: 18px; }
+}
+
+/* celular: a tabela vira uma pilha de cartões, cada célula com o próprio rótulo */
+@media (max-width: 600px) {
+  .privacidade { padding-top: 24px; }
+  .privacidade__trilha { margin-bottom: 24px; }
+  .privacidade__titulo { font-size: 34px; }
+  .privacidade__subtitulo { font-size: 18px; margin-bottom: 32px; }
+  .privacidade__secao { font-size: 26px; margin: 40px 0 16px; }
+  .privacidade__tabela { background: none; border-radius: 0; overflow: visible; }
+  .privacidade__tabela table, .privacidade__tabela tbody, .privacidade__tabela tr, .privacidade__tabela td { display: block; width: 100%; }
+  .privacidade__tabela thead { display: none; }
+  .privacidade__tabela tr { background: var(--cor-cinza-cartao); border-radius: 16px; margin-bottom: 12px; padding: 16px 20px; box-sizing: border-box; }
+  .privacidade__tabela td { border: 0; box-sizing: border-box; padding: 0; }
+  .privacidade__tabela td::before { color: var(--cor-cinza-apoio); content: attr(data-rotulo); display: block; font-size: 14px; font-style: italic; font-weight: 700; margin-bottom: 2px; }
+  .privacidade__tabela td + td { margin-top: 12px; }
+}
+
+/* tipos de cookie (Política de Cookies): nome em destaque sobre a descrição */
+.privacidade__tipo { margin-bottom: 20px; }
+.privacidade__tipo strong { display: block; font-size: 1.1em; font-weight: 700; margin-bottom: 2px; }

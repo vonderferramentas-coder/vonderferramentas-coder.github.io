@@ -1,0 +1,452 @@
+/* =====================================================================
+   NOSSOS DIFERENCIAIS
+   Escala de fontes desta página (igual à da Home):
+     título da página 60px · títulos de seção 45px · sanfonas 32px
+     texto 24px · cartões 24px   (no celular: 40 / 32 / 24 / 18 / 19)
+   ===================================================================== */
+
+.diferenciais {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 88px;
+  width: 100%;
+  padding-bottom: 96px;
+  overflow-x: hidden;
+  background: var(--cor-branco);
+  /* o topo sobe 20px por baixo dos cantos arredondados do menu amarelo; o margin/padding de 20px evita que o overflow-x corte o topo (mesmo truque da VONDER TV) */
+  margin-top: -20px;
+  padding-top: 20px;
+}
+
+/* Largura padrão do conteúdo */
+.conteiner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1292px;
+  padding: 0 24px;
+}
+
+/* ---------- Topo (foto + título) ---------- */
+.dif-topo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 662px;
+  margin-top: -20px;
+  padding: 140px 0 56px;
+  /* degradê preto vindo da esquerda: dá contraste ao texto branco sobre a foto */
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.75) 30%, rgba(0, 0, 0, 0.45) 46%, rgba(0, 0, 0, 0) 70%),
+    url("/assets/diferenciais/hero-fundo.jpg") 50% 50% / cover;
+  border-radius: 0 0 15px 15px;
+}
+.dif-topo__conteiner { display: flex; flex-direction: column; gap: 61px; }
+.dif-topo__trilha {
+  margin: 0;
+  color: var(--cor-branco);
+  font-family: var(--fonte);
+  font-size: 18px;
+  font-weight: 300;
+  line-height: normal;
+}
+.dif-topo__trilha a { color: inherit; text-decoration: none; }
+.dif-topo__trilha-atual { font-family:var(--fonte); font-weight: 700; }
+.dif-topo__texto { display: flex; flex-direction: column; gap: 9px; max-width: 452px; }
+.dif-topo__titulo {
+  margin: 0;
+  color: var(--cor-branco);
+  font-family: var(--fonte);
+  font-size: 60px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: normal;
+}
+.dif-topo__descricao {
+  margin: 0;
+  color: var(--cor-branco);
+  font-family: var(--fonte);
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 38px;
+}
+
+/* ---------- Blocos de texto (título + parágrafo) ---------- */
+.dif-linha { display: flex; align-items: center; gap: 64px; width: 100%; }
+.dif-linha--invertida { flex-direction: row-reverse; }
+
+.dif-texto { display: flex; flex: 1 1 0; flex-direction: column; gap: 20px; min-width: 0; }
+.dif-coluna { display: flex; flex-direction: column; gap: 20px; }
+
+.dif-titulo {
+  margin: 0;
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 45px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: normal;
+}
+.dif-paragrafo {
+  margin: 0;
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.35;
+}
+.dif-paragrafo--justificado { text-align: justify; }
+
+.dif-foto { flex: 1 1 0; min-width: 0; width: 100%; height: auto; object-fit: contain; }
+.dif-selo { width: 100%; max-width: 294px; height: auto; object-fit: contain; }
+.dif-divisor { width: calc(100% + 20px); max-width: none; margin: 0 -10px; height: auto; } /* o SVG tem 10px de margem transparente em cada lado: assim a foto visível alinha com o resto do conteúdo */
+
+/* Faixa cinza de fundo */
+.dif-faixa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 56px 0;
+  background: var(--cor-cinza-cartao);
+}
+
+/* ---------- Carrossel "Gente que faz acontecer" (mesmo efeito das categorias da Home) ---------- */
+.dif-equipe { position: relative; display: flex; align-items: center; flex: 1.5 1 0; min-width: 0; }
+.dif-equipe__viewport { flex: 1 1 0; min-width: 0; }
+.dif-equipe__swiper { position: relative; margin: 0 auto; max-width: 100%; padding: 32px 0; overflow: hidden; }
+.dif-equipe__slide { position: relative; width: 350px; }
+.dif-equipe__foto {
+  display: block;
+  width: 350px;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.35);
+  opacity: 1 !important; /* o esmaecimento dos cards laterais é um véu branco (abaixo), não transparência: assim um card não aparece através do outro */
+}
+/* desktop: card central maior (450px) para ter peso parecido com o do texto ao lado; a coluna do carrossel fica um pouco mais larga */
+@media (min-width: 1025px) {
+  .dif-equipe { flex: 1.8 1 0; }
+  .dif-equipe__slide, .dif-equipe__foto { width: 450px; }
+  .dif-equipe__foto { height: 450px; }
+}
+.dif-equipe__slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: var(--cor-branco);
+  opacity: var(--veu, 0);
+  pointer-events: none;
+  transition-property: opacity;
+  transition-duration: inherit; /* a mesma duração que o carrossel põe no slide: o véu esmaece junto com o movimento */
+}
+
+/* ---------- Sustentabilidade ---------- */
+.dif-sustentabilidade { display: flex; flex-direction: column; gap: 40px; }
+.dif-sustentabilidade__foto {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  margin-top: -10%;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.dif-cartoes { display: grid; gap: 32px; grid-template-columns: repeat(3, 1fr); width: 100%; }
+.dif-cartao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  box-sizing: border-box;
+  min-height: 221px;
+  padding: 35px 32px 37px;
+  background: var(--cor-branco);
+  border-radius: 21px;
+}
+.dif-cartao__icone { width: auto; height: 56px; }
+.dif-cartao__texto {
+  margin: 0;
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: normal;
+  text-align: center;
+}
+
+/* ---------- Botões ---------- */
+.dif-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  border-radius: 100px;
+  font-family: var(--fonte);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.dif-botao:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
+.dif-botao--amarelo { align-self: flex-start; height: 47px; padding: 0 28px; background: var(--cor-amarelo); color: var(--cor-preto); }
+.dif-botao--preto { height: 58px; padding: 17px 60px; background: var(--cor-preto); color: var(--cor-amarelo); }
+.dif-botao__icone { width: 25px; height: 25px; }
+
+/* ---------- OVD Recicla (a foto "sai" da faixa cinza) ---------- */
+.dif-faixa--recicla { margin: 50px 0 30px; padding: 51px 0; }
+.dif-recicla__foto {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin: -101px 0;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* ---------- Sanfonas ---------- */
+.dif-sanfona {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 24px 32px;
+  background: var(--cor-cinza-cartao);
+  border-radius: 20px;
+}
+.dif-sanfona__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  width: 100%;
+  cursor: pointer;
+  user-select: none;
+}
+.dif-sanfona__titulo {
+  margin: 0;
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: normal;
+}
+.dif-sanfona__seta { flex-shrink: 0; width: 32px; height: 32px; transition: transform var(--transicao-card); }
+.dif-sanfona.is-aberta .dif-sanfona__seta { transform: rotate(180deg); }
+.dif-sanfona__conteudo { overflow: hidden; transition: height var(--transicao-card), opacity 0.4s ease; }
+/* o espaço sob o título fica dentro do conteúdo para animar junto com a altura */
+.dif-sanfona__conteudo > * { padding-top: 24px; }
+.dif-sanfona__conteudo[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .dif-sanfona__conteudo, .dif-sanfona__seta { transition: none; } }
+.dif-sanfona-secao { margin-top: -72px; }
+/* o módulo "Ainda tem dúvidas?" fica mais perto da última sanfona */
+.dif-sanfona-secao + .conteiner:has(.dif-ajuda) { margin-top: -32px; }
+
+.dif-segmentos { display: grid; gap: 20px 58px; grid-template-columns: repeat(2, 1fr); width: 100%; }
+.dif-segmento {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 110px;
+  padding: 24px 28px;
+  background: var(--cor-branco);
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+.dif-segmento__icone { flex-shrink: 0; width: auto; height: 51px; }
+.dif-segmento__nome {
+  margin: 0;
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.dif-beneficios { display: grid; gap: 24px 31px; grid-template-columns: repeat(2, 1fr); width: 100%; }
+.dif-beneficio {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 24px 32px;
+  background: var(--cor-branco);
+  border-radius: 14.34px;
+  box-shadow: 0 0 19.12px rgba(0, 0, 0, 0.15);
+}
+.dif-beneficio--largo { grid-column: 1 / -1; }
+.dif-beneficio__icone { flex-shrink: 0; width: 65.5px; }
+.dif-beneficio__texto { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.dif-beneficio__titulo {
+  margin: 0;
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: normal;
+}
+.dif-beneficio__descricao {
+  margin: 0;
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/* ---------- Ainda tem dúvidas? ---------- */
+.dif-ajuda { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; max-width: 1228px; }
+.dif-ajuda__quadro { position: relative; width: 100%; height: 570px; }
+/* o fundo cinza do card tem 10px de margem interna: alarga 10px de cada lado para a borda do card alinhar com o conteúdo (só no desktop) */
+@media (min-width: 1001px) { .dif-ajuda { max-width: none; width: calc(100% + 20px); margin: 0 -10px; } }
+.dif-ajuda__fundo {
+  position: absolute;
+  top: 62.5px;
+  left: 204px;
+  right: 0;
+  height: 445px;
+}
+.dif-ajuda__fundo-cinza { position: absolute; top: 0; left: 0; width: 100%; padding: 10px; }
+.dif-ajuda__fundo-cinza::before { content: ""; display: block; height: 425px; background: var(--cor-cinza-cartao); border-radius: 20px; }
+.dif-ajuda__texto {
+  position: absolute;
+  top: 62.5px;
+  left: 204px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 30px;
+  box-sizing: border-box;
+  height: 445px;
+  padding: 39px 40px 39px 330px;
+}
+.dif-ajuda__titulo {
+  margin: 0;
+  color: var(--cor-preto);
+  font-family: var(--fonte);
+  font-size: 45px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: normal;
+}
+.dif-ajuda__descricao {
+  margin: 0;
+  color: var(--cor-cinza-texto);
+  font-family: var(--fonte);
+  font-size: 24px;
+  font-weight: 300;
+  line-height: normal;
+}
+.dif-ajuda__imagem-area { position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; padding: 10px; }
+.dif-ajuda__imagem { position: relative; width: 526px; height: auto; aspect-ratio: 1.08 / 1; }
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 1024px) {
+  .dif-linha, .dif-linha--invertida { flex-direction: column; gap: 32px; }
+  .dif-foto, .dif-sustentabilidade__foto, .dif-recicla__foto { align-self: center; max-width: 520px; margin-top: 0; margin-bottom: 0; }
+  .dif-equipe { width: 100%; flex: none; }
+  /* o carrossel ocupa a largura toda da tela (como as categorias da Home): os cards laterais saem pela borda da tela,
+     e não cortados 24px antes dela. O espaço de 40px em cima e embaixo deixa a sombra aparecer inteira. */
+  .dif-equipe__swiper { margin: 0 -24px; max-width: none; padding: 40px 0; }
+}
+@media (max-width: 1000px) {
+  .dif-ajuda { align-items: center; box-sizing: border-box; max-width: 640px; padding: 0; /* o .conteiner de fora já dá os 24px laterais */ }
+  .dif-ajuda__quadro { position: static; display: flex; flex-direction: column-reverse; align-items: center; gap: 24px; height: auto; }
+  .dif-ajuda__fundo { display: none; }
+  .dif-ajuda__texto {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    padding: 32px 24px;
+    background: var(--cor-cinza-cartao);
+    border-radius: 20px;
+  }
+  .dif-ajuda__imagem-area { position: relative; padding: 0; }
+  .dif-ajuda__imagem { width: 280px; max-width: 100%; }
+}
+@media (max-width: 900px) {
+  .diferenciais { gap: 56px; padding-bottom: 56px; }
+  /* mesmo padrão do topo de Nossa presença/Nossa história: degradê preto vindo da esquerda (texto branco legível),
+     e o topo sobe 20px por baixo dos cantos arredondados do menu amarelo (sem faixa branca atrás dele) */
+  .dif-topo { background: linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.65) 50%, rgba(0,0,0,0) 85%), url("/assets/diferenciais/hero-fundo.jpg") 88% 50% / cover; } /* celular: enquadra os carros com a marca VONDER */
+  .dif-topo { min-height: 480px; padding: 60px 0 40px; margin-top: -20px; }
+  .dif-topo__texto { max-width: 66%; }
+  .dif-topo__conteiner { gap: 32px; }
+  .dif-topo__titulo { font-size: 46px; }
+  .dif-topo__descricao { font-size: 20px; line-height: 1.5; }
+  .dif-cartoes, .dif-segmentos, .dif-beneficios { grid-template-columns: 1fr; gap: 16px; }
+  .dif-beneficio--largo { grid-column: auto; }
+  .dif-equipe__slide, .dif-equipe__foto { width: 360px; }
+  .dif-equipe__foto { height: 360px; }
+}
+@media (max-width: 768px) {
+  .dif-sanfona { padding: 20px; border-radius: 18px; }
+  .dif-sanfona__conteudo > * { padding-top: 20px; }
+}
+@media (max-width: 600px) {
+  /* Cartões de Sustentabilidade: faixa que rola na horizontal, igual aos cartões "8 centros de distribuição" da Home
+     (ícone pequeno em cima, texto embaixo, o próximo cartão aparece na borda). Sai da margem de 24px para rolar até a borda da tela. */
+  .dif-cartoes {
+    display: flex;
+    gap: 16px;
+    margin: 0 -24px;
+    padding: 0 24px;
+    box-sizing: border-box;
+    width: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 24px;
+    scrollbar-width: none;
+  }
+  .dif-cartoes::-webkit-scrollbar { display: none; }
+  .dif-cartao {
+    flex: 0 0 250px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 0;
+    padding: 16px;
+    border-radius: 16px;
+    scroll-snap-align: start;
+  }
+  .dif-cartao__icone { height: 32px; width: 32px; object-fit: contain; }
+  .dif-cartao__texto { text-align: left; }
+  .dif-topo__titulo { font-size: 40px; }
+  .dif-topo__descricao { font-size: 18px; }
+  .dif-topo__trilha { font-size: 15px; }
+  .dif-titulo, .dif-ajuda__titulo { font-size: 32px; }
+  .dif-paragrafo, .dif-ajuda__descricao { font-size: 18px; }
+  .dif-sanfona__titulo { font-size: 20px; }
+  .dif-sanfona-secao { margin-top: -40px; }
+  .dif-sanfona-secao + .conteiner:has(.dif-ajuda) { margin-top: -16px; }
+  .dif-cartao__texto, .dif-segmento__nome, .dif-beneficio__titulo { font-size: 18px; }
+  .dif-beneficio__descricao { font-size: 16px; }
+  .dif-faixa { padding: 40px 0; }
+  .dif-faixa--recicla { padding: 35px 0; }
+  .dif-foto, .dif-sustentabilidade__foto, .dif-recicla__foto { max-width: 100%; }
+  .dif-equipe__slide, .dif-equipe__foto { width: 280px; }
+  .dif-equipe__foto { height: 280px; }
+}
