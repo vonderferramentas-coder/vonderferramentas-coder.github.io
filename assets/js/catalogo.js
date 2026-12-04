@@ -36,8 +36,12 @@
       desenharPagina(i);
     }
   }
+  /* Uma página em branco é inserida depois da capa (índice 1): assim as páginas pares ficam à esquerda,
+     as ímpares à direita, e a numeração impressa sai "para fora" */
+  function noLivro(paginaPdf) { return paginaPdf > 1 ? paginaPdf + 1 : paginaPdf; }
   function desenharPagina(i) {
-    s.pdf.getPage(i + 1).then(function (pagina) {
+    if (i === 1) { if (s.paginas[i]) s.paginas[i].style.background = '#fff'; s.ativas--; return; }
+    s.pdf.getPage(i === 0 ? 1 : i).then(function (pagina) {
       var destino = s.paginas[i];
       if (!destino) return;
       var larguraCss = destino.clientWidth || 450;
@@ -80,7 +84,7 @@
     $('ctl-rotulo').textContent = rotulo;
     $('ctl-total').textContent = info.total || '–';
     var atual = null;
-    categorias.forEach(function (c) { if (c.pagina <= numero) atual = c; });
+    categorias.forEach(function (c) { if (noLivro(c.pagina) <= numero) atual = c; });
     $('ctl-cattxt').textContent = (atual ? atual.titulo : 'Catálogo VONDER 2026').toUpperCase();
     categorias.forEach(function (c) { c.el.classList.toggle('is-ativa', c === atual); });
     var off = info.carregando || !!info.erro;
@@ -114,7 +118,7 @@
   catBtn.addEventListener('click', function () { abrirMenu(lista.hidden); });
   lista.addEventListener('click', function (e) {
     var li = e.target.closest('li');
-    if (li) { irPara(+li.getAttribute('data-pagina')); abrirMenu(false); }
+    if (li) { irPara(Math.min(noLivro(+li.getAttribute('data-pagina')), info.total)); abrirMenu(false); }
   });
   document.addEventListener('mousedown', function (e) { if (!menu.contains(e.target)) abrirMenu(false); });
   document.addEventListener('keydown', function (e) {
@@ -184,7 +188,7 @@
       return window.pdfjsLib.getDocument({ url: '/catalogos/catalogo_vonder.pdf', rangeChunkSize: 262144, disableAutoFetch: true, disableStream: true }).promise;
     })
     .then(function (pdf) {
-      s.pdf = pdf; s.total = pdf.numPages;
+      s.pdf = pdf; s.total = pdf.numPages + 1;   // + a página em branco
       return pdf.getPage(1).then(function (primeira) {
         var v = primeira.getViewport({ scale: 1 });
         s.larg = v.width; s.vista = { w: v.width, h: v.height };
