@@ -74,3 +74,9 @@
 .leaflet-bar a.leaflet-control-zoom-in,.leaflet-bar a.leaflet-control-zoom-out{font-family:var(--fonte)}
 .leaflet-container a.leaflet-popup-close-button.leaflet-popup-close-button{font-family:var(--fonte)}
 .vat-painel[hidden],.vat-resultados[hidden],.vat-form[hidden],.vat-voltar[hidden],.vat-chip[hidden],.vat-aviso[hidden],.vat-campo__lista[hidden]{display:none}
+
+/* Contribuição e relevância */
+.vat-intro h2{color:var(--cor-preto);font-family:var(--fonte);font-size:clamp(30px,4vw,45px);font-style:italic;font-weight:700;margin:0 0 24px}
+.vat-intro p+p{margin-top:20px}
+.vat-intro__botao{background:var(--cor-amarelo);border-radius:100px;color:var(--cor-preto);display:inline-block;font-family:var(--fonte);font-size:18px;font-weight:700;margin-top:20px;padding:13px 32px;text-align:center;text-decoration:none}
+.at-resto .gar-linha .gar-cartao{flex-basis:420px}

@@ -29,9 +29,9 @@
   display: flex;
   flex-direction: column;
   gap: 26px;
-  height: 564px;
+  min-height: 564px;
   margin-top: -20px;
-  padding: 55px 0 89px calc((100% - 1248px) / 2);
+  padding: 55px 0 48px calc((100% - 1248px) / 2);
   position: relative;
   width: 100%;
   z-index: 1;
@@ -44,7 +44,7 @@
 .con-hero__titulo { box-sizing: border-box; font-family: var(--fonte); font-size: 60px; font-weight: 700; line-height: normal; margin: 0; max-width: 100%; padding: 10px 0; width: 500px; }
 .con-hero__titulo span { color: var(--cor-branco); font-style: italic; }
 .con-hero__titulo em { color: var(--cor-amarelo); font-style: italic; }
-.con-hero__texto { color: var(--cor-branco); font-family: var(--fonte); font-size: 24px; font-weight: 400; line-height: 38px; margin: 0; max-width: 100%; padding: 10px 0; width: 400px; }
+.con-hero__texto { color: var(--cor-branco); font-family: var(--fonte); font-size: 24px; font-weight: 400; line-height: 38px; margin: 0; max-width: 100%; padding: 10px 0; width: 500px; }
 .con-hero__botao { align-items: center; background-color: var(--cor-amarelo); border-radius: 100px; box-sizing: border-box; color: var(--cor-preto); display: flex; font-family: var(--fonte); font-size: 20px; font-weight: 700; gap: 10px; height: 50px; justify-content: center; margin-top: 10px; padding: 13px 50px 13px 51px; text-decoration: none; white-space: nowrap; width: 286px; }
 
 /* ---- Quem somos ---- */
@@ -64,8 +64,8 @@
 
 /* ---- Desde o lançamento... ---- */
 .con-destaque { align-items: flex-start; display: flex; flex-direction: column; gap: 10px; position: relative; width: 100%; }
-.con-destaque__fundo { background-color: var(--cor-cinza-cartao); height: 443px; left: 0; position: absolute; top: 61px; width: 100%; }
-.con-destaque__miolo { align-items: center; box-sizing: border-box; display: flex; justify-content: space-between; margin: 0 auto; max-width: 1248px; position: relative; width: 100%; }
+.con-destaque__fundo { background-color: var(--cor-cinza-cartao); bottom: 0; left: 0; position: absolute; top: 0; width: 100%; }
+.con-destaque__miolo { align-items: center; box-sizing: border-box; display: flex; justify-content: space-between; margin: 0 auto; padding: 30px 0 20px; max-width: 1248px; position: relative; width: 100%; }
 .con-destaque__texto { color: var(--cor-preto); font-family: var(--fonte); font-size: 24px; font-weight: 300; line-height: normal; margin: 0 0 20px; padding: 10px 0; text-align: justify; width: 700px; }
 .con-destaque__texto strong { font-weight: 700; }
 .con-destaque__imagem { flex: 0 0 auto; height: auto; }
