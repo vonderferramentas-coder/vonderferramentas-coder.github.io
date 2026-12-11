@@ -344,7 +344,14 @@
     var lista = (proprios || (rel ? rel.relacionados : [])).filter(temModelo);
     if (umaVoltagem(lista).length < 10) lista = umaVoltagem(completar(lista).filter(temModelo)).slice(0, 10);
     desenharCards('prd-rel', 'prd-cards-rel', lista, refRel);
-    desenharCards('prd-tambem', 'prd-cards-tambem', rel ? rel.tambem : [], refTambem);
+    var tambem = rel ? rel.tambem : [];
+    // Quem chega por link direto não traz a listagem: completa com outros do mesmo grupo, sem repetir os relacionados
+    if (!tambem.length) {
+      var acima = {};
+      lista.forEach(function (c) { acima[c.codigo] = true; });
+      tambem = umaVoltagem(completar(lista).filter(temModelo)).filter(function (c) { return !acima[c.codigo]; }).slice(0, 15);
+    }
+    desenharCards('prd-tambem', 'prd-cards-tambem', tambem, refTambem);
   }
 
   /* ---------- Visão 360° (CI360): recorta a imagem de 6×3 quadros, tira o fundo e põe sombra ---------- */
