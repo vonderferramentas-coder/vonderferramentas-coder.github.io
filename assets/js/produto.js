@@ -32,9 +32,10 @@
     return fetch('/api/produto/' + rota + '?' + p).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   }
   var nomes = {}, indiceNomes = null;
+  var indice = [];
   function carregarNomes() {
     if (!indiceNomes) indiceNomes = fetch('/assets/dados/busca-indice.json').then(function (r) { return r.json(); })
-      .then(function (d) { d.p.forEach(function (p) { nomes[p[0]] = p[2]; }); }).catch(function () {});
+      .then(function (d) { indice = d.p; d.p.forEach(function (p) { nomes[p[0]] = p[2]; }); }).catch(function () {});
     return indiceNomes;
   }
   function nomeProduto(p) {
@@ -296,7 +297,35 @@
   }, { capture: true, passive: true });
 
   /* ---------- Carrosséis de produtos ---------- */
+  // Mostra só uma voltagem de cada modelo: mesmo começo de código e mesmo nome, tirando a voltagem
+  function umaVoltagem(itens) {
+    var vistos = {};
+    return itens.filter(function (c) {
+      var cod = c.codigo.replace(/\D/g, ''), semV = c.nome.replace(/\b(110|127|220|230|240|380)(\s*\/\s*(127|220|230|240|380))?\s*V(olts)?\b~?/gi, '');
+      // sem voltagem no nome, só máquinas (60 e 68): nos outros grupos o mesmo nome são tamanhos diferentes
+      if (semV === c.nome && !/^(60|68)/.test(cod)) return true;
+      var chave = cod.slice(0, 7) + semV.toLowerCase().replace(/vonder|[^a-z0-9à-ú]/g, '');
+      return vistos[chave] ? false : (vistos[chave] = true);
+    });
+  }
+  // Máquina (60 e 68) sem modelo nem medida no nome, como "Aspirador De Pó", não entra nos carrosséis
+  function temModelo(c) {
+    return !/^(60|68)/.test(c.codigo) || /\d{2}|\b(?!VONDER\b|PLUS\b)[A-Z]{3,}\b/.test(c.nome);
+  }
+  // Com poucos relacionados, completa com o mesmo grupo: primeiro o mesmo tipo de produto, depois os códigos mais próximos
+  function completar(itens) {
+    var atual = indice.filter(function (p) { return p[0] === codigo; })[0];
+    if (!atual) return itens;
+    function tipo(n) { return String(n).toLowerCase().split(/[\s\/,]+/)[0].replace(/(es|s)$/, ''); }
+    function perto(p) { var i = 0; while (i < 10 && p[0][i] === codigo[i]) i++; return (tipo(p[2]) === tipo(atual[2]) ? 100 : 0) + i; }
+    var ja = {};
+    itens.forEach(function (c) { ja[c.codigo] = true; });
+    return itens.concat(indice.filter(function (p) { return p[4] === atual[4] && p[0].slice(0, 7) !== codigo.slice(0, 7) && !ja[formatarCodigo(p[0])]; })
+      .sort(function (a, b) { return perto(b) - perto(a); })
+      .map(function (p) { return { nome: p[2], img: '/imagens-produto/' + p[1] + '_principal.jpg', codigo: formatarCodigo(p[0]), href: '/produto/' + p[0] }; }));
+  }
   function desenharCards(idSecao, idCards, itens, ref) {
+    itens = umaVoltagem(itens.filter(temModelo));
     var sec = $(idSecao), cont = $(idCards);
     if (ref.sw) { ref.sw.destroy(true, true); ref.sw = null; }
     sec.hidden = !itens.length;
@@ -312,7 +341,9 @@
   var refRel = {}, refTambem = {};
   function desenharRelacionados() {
     var proprios = dados && dados.produtosRelacionados && dados.produtosRelacionados.length ? dados.produtosRelacionados.filter(function (i) { return i.codigoOvd; }).map(cartao) : null;
-    desenharCards('prd-rel', 'prd-cards-rel', proprios || (rel ? rel.relacionados : []), refRel);
+    var lista = (proprios || (rel ? rel.relacionados : [])).filter(temModelo);
+    if (umaVoltagem(lista).length < 10) lista = umaVoltagem(completar(lista).filter(temModelo)).slice(0, 10);
+    desenharCards('prd-rel', 'prd-cards-rel', lista, refRel);
     desenharCards('prd-tambem', 'prd-cards-tambem', rel ? rel.tambem : [], refTambem);
   }
 
