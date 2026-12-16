@@ -7,10 +7,10 @@
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------- Funções de apoio ---------- */
-  function limpar(t) { return String(t == null ? '' : t).replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); }
+  function limpar(t) { return String(t == null ? '' : t).replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\b(\d{2})\.(\d{2})\.(\d{3})\.(\d{3})\b/g, '$1$2$3$4').replace(/\s+/g, ' ').trim(); }
   function formatarCodigo(c) {
     c = String(c == null ? '' : c);
-    return /^[0-9]{10}$/.test(c) ? c.slice(0, 2) + '.' + c.slice(2, 4) + '.' + c.slice(4, 7) + '.' + c.slice(7) : c;
+    return c;   // sem pontos: copiar e colar em outros sistemas
   }
   function porPrefixo(dados, prefixo) {   // ex.: "Descrição", "Embalagem": { valor: "..." }
     var achado = Object.keys(dados || {}).filter(function (k) { return k.indexOf(prefixo) === 0; }).map(function (k) { return limpar(dados[k] && dados[k].valor); }).filter(Boolean)[0];

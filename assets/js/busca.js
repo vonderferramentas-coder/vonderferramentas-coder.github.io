@@ -162,7 +162,7 @@
 
   function formatarCodigo(c) {
     c = String(c || '');
-    return /^\d{10}$/.test(c) ? c.slice(0, 2) + '.' + c.slice(2, 4) + '.' + c.slice(4, 7) + '.' + c.slice(7) : c;
+    return c;   // sem pontos: copiar e colar em outros sistemas
   }
   function imagemProduto(it) {
     return 'https://ecatalogohml.fg.com.br/Imagens/TamanhoOriginal/' + it.fg + '_principal';
