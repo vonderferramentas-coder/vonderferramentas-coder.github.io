@@ -110,7 +110,7 @@
         var d = IDIOMAS[cod];
         return '<button type="button" class="idioma-menu__opcao" role="menuitemradio" aria-label="' + d.nome + '" data-idioma="' + cod + '">' +
           '<img class="idioma-menu__bandeira" alt="" src="' + d.bandeira + '">' +
-          '<span class="idioma-menu__codigo">' + d.cod + '</span></button>';
+          '<span class="idioma-menu__codigo">' + d.nome + '</span></button>';
       }).join('');
       document.body.appendChild(menu);
       menu.addEventListener('click', function (e) {
