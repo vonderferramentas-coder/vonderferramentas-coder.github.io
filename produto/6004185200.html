@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="/assets/css/cabecalho.css">
   <link rel="stylesheet" href="/assets/vendor/swiper/swiper-bundle.min.css">
   <link rel="stylesheet" href="/assets/css/paginas/produto.css">
+  <link rel="stylesheet" href="/assets/css/paginas/comparar.css">
   <link rel="stylesheet" href="/assets/css/newsletter.css">
   <link rel="stylesheet" href="/assets/css/rodape.css">
   <link rel="stylesheet" href="/assets/css/busca.css">
@@ -405,6 +406,25 @@
     <div class="prd-acordeao" id="prd-acordeao"></div>
   </section>
 
+  <section class="prd-comparar" id="prd-sec-comparar" data-mp-ignorar hidden>
+    <div class="prd-ficha__cab">
+      <h2 class="prd-titulo">Compare com<br>outros modelos</h2>
+      <p class="prd-sub">Modelos da mesma linha e tensão,<br>lado a lado.</p>
+    </div>
+    <p class="cmp__aviso" id="cmp-aviso" role="status">Carregando os modelos…</p>
+    <div id="cmp-conteudo" hidden>
+      <div class="cmp__barra">
+        <p class="cmp__dica">Arraste um modelo para colocar ao lado de outro.</p>
+        <div class="cmp__setas" id="cmp-setas">
+          <button type="button" class="cmp__seta" id="cmp-ant" aria-label="Modelos anteriores">‹</button>
+          <button type="button" class="cmp__seta" id="cmp-prox" aria-label="Próximos modelos">›</button>
+        </div>
+      </div>
+      <div class="cmp__rolagem" id="cmp-rolagem"></div>
+      <button type="button" class="prd-comparar__tudo" id="cmp-tudo" aria-expanded="false" aria-controls="cmp-rolagem"><span>Ver comparação completa</span></button>
+    </div>
+  </section>
+
   <section class="prd-ficha" id="prd-sec-360" hidden>
     <div class="prd-ficha__cab">
       <h2 class="prd-titulo">Ferramenta 360º</h2>
@@ -547,6 +567,7 @@
 <script src="/assets/vendor/swiper/swiper-bundle.min.js"></script>
 <script src="/assets/js/gaveta.js"></script>
 <script src="/assets/js/cabecalho.js"></script>
+<script src="/assets/js/comparar.js"></script>
 <script src="/assets/js/produto.js"></script>
 </body>
 </html>

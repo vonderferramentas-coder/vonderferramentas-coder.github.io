@@ -364,3 +364,17 @@
   .tv-alvim__quadro { margin-top: 24px; padding: 32px 22px 0; }
   .tv-modal__caixa.is-vertical { padding-bottom: 32px; }
 }
+
+/* ---------- lupa e página de busca ---------- */
+.tv-explore__acoes { align-items: center; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.tv-lupa { align-items: center; background: #e8e8e8; border-radius: 50%; color: var(--cor-preto); display: inline-flex; height: 50px; justify-content: center; width: 50px; }
+.tv-lupa:hover { background: #d8d8d8; }
+.tv-busca { display: flex; flex-direction: column; gap: 24px; padding-bottom: 80px; padding-top: 40px; }
+.tv-busca .tv-topo__trilha { margin: 0; }
+.tv-busca__titulo { font-family: var(--fonte); font-size: 45px; font-style: italic; font-weight: 700; margin: 0; }
+.tv-busca__campo { border: 2px solid #ddd; border-radius: 100px; box-sizing: border-box; font-family: var(--fonte); font-size: 20px; height: 56px; padding: 0 24px; width: 100%; }
+.tv-busca__campo:focus { border-color: var(--cor-amarelo); outline: none; }
+.tv-busca__total { color: var(--cor-cinza-texto); font-family: var(--fonte); font-size: 18px; margin: 0; }
+.tv-busca__grade { display: grid; gap: 32px 24px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.tv-busca__grade .tv-cartao[hidden] { display: none; }
+.tv-busca > .tv-botao { align-self: center; }

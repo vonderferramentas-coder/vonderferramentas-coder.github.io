@@ -165,3 +165,14 @@
 }
 
 .prd-midias.is-rica { display: block; }   /* HTML próprio ocupa a largura toda */
+
+/* Compartilhar e ficha técnica */
+.prd__trilha + .prd__linha { margin-top: -40px; } /* título mais perto da trilha */
+@media (max-width: 600px) { .prd__trilha + .prd__linha { margin-top: 0; } } /* no celular a foto ficaria colada */
+.prd-partilhar { background: none; border: 0; color: inherit; cursor: pointer; margin-left: 12px; padding: 4px; position: relative; vertical-align: middle; }
+.prd-partilhar svg { display: block; }
+.prd-partilhar:hover { color: var(--cor-preto); }
+.prd-partilhar:focus-visible { outline: 2px solid var(--cor-amarelo); }
+.prd-partilhar span { background: var(--cor-preto); border-radius: 100px; color: var(--cor-amarelo); font-size: 14px; font-weight: 700; left: calc(100% + 8px); line-height: 1.4; opacity: 0; padding: 4px 12px; pointer-events: none; position: absolute; top: 50%; transform: translateY(-50%); }
+.prd-partilhar.is-copiado span { opacity: 1; }
+.vnd-arq__ficha { background: none; border: 0; cursor: pointer; padding: 0; }

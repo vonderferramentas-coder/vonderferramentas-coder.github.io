@@ -24,6 +24,9 @@
   }
 
   /* No modo duplo a página esquerda é sempre ímpar (índice par = página direita da folha anterior) */
+  /* Numeração impressa: capa e índice do PDF (17 páginas) mais a página em branco vêm antes da página 1 */
+  var ANTES = 18;
+  function impressa(n) { return '' + Math.max(0, n - ANTES); }   // capa e índice aparecem como 0
   function esquerda(i) { return i > 0 && i % 2 === 0 && !s.retrato ? i - 1 : i; }
 
   /* Desenha até 2 páginas por vez, na ordem de importância */
@@ -80,11 +83,14 @@
   /* ---------- Controles ---------- */
   function atualizarUI() {
     var esq = esquerda(info.esq), numero = esq + 1;
-    var rotulo = info.total ? (s.retrato || esq === 0 || numero >= info.total ? '' + numero : numero + '-' + (numero + 1)) : '–';
-    $('ctl-rotulo').textContent = rotulo;
-    $('ctl-total').textContent = info.total || '–';
+    var rotulo = !info.total ? '–' : s.retrato || esq === 0 || numero >= info.total ? impressa(numero)
+      : numero < ANTES ? impressa(numero) : numero === ANTES ? impressa(numero + 1) : impressa(numero) + '-' + impressa(numero + 1);
+    var campo = $('ctl-rotulo');
+    if (document.activeElement !== campo) campo.value = rotulo;
+    campo.disabled = info.carregando || !!info.erro;
+    $('ctl-total').textContent = info.total ? info.total - ANTES : '–';
     var atual = null;
-    categorias.forEach(function (c) { if (noLivro(c.pagina) <= numero) atual = c; });
+    categorias.forEach(function (c) { if (noLivro(c.pagina) <= (numero === ANTES && !s.retrato ? numero + 1 : numero)) atual = c; });
     $('ctl-cattxt').textContent = (atual ? atual.titulo : 'Catálogo VONDER 2026').toUpperCase();
     categorias.forEach(function (c) { c.el.classList.toggle('is-ativa', c === atual); });
     var off = info.carregando || !!info.erro;
@@ -113,6 +119,19 @@
     tela: function () { if (document.fullscreenElement) document.exitFullscreen(); else if (visor.requestFullscreen) visor.requestFullscreen().catch(function () {}); }
   };
   Object.keys(botoes).forEach(function (k) { botoes[k].addEventListener('click', acoes[k]); });
+
+  /* Ir direto à página digitada */
+  var campo = $('ctl-rotulo');
+  campo.addEventListener('focus', function () { campo.value = ''; });   // limpa para o número digitado não grudar no atual
+  campo.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { campo.value = ''; campo.blur(); }   // desiste sem mudar de página
+    if (e.key === 'Enter') campo.blur();
+  });
+  campo.addEventListener('blur', function () {   // Enter ou clique fora: vai para a página digitada
+    var n = parseInt(campo.value, 10);
+    if (n >= 0) irPara(n === 0 ? 1 : Math.min(n + ANTES, info.total));   // 0 volta para a capa
+    atualizarUI();
+  });
 
   function abrirMenu(abrir) { lista.hidden = !abrir; catBtn.setAttribute('aria-expanded', abrir ? 'true' : 'false'); }
   catBtn.addEventListener('click', function () { abrirMenu(lista.hidden); });

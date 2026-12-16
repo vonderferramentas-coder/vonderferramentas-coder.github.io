@@ -5,6 +5,9 @@
    - Se a rota não estiver configurada ou der erro, os posts de exemplo do HTML continuam na tela.
    Para ligar o feed de outra rede no futuro, basta devolver os posts dela na rota e criar a aba com data-rede. */
 (function () {
+  /* Vídeos do Instagram/Facebook são bloqueados se o pedido levar o endereço do site: não enviar referrer para fora */
+  var ref = document.createElement('meta'); ref.name = 'referrer'; ref.content = 'same-origin'; document.head.appendChild(ref);
+
   var area = document.querySelector('.redes__posts');
   var abas = document.querySelectorAll('.redes__aba');
   if (!area || !abas.length) return;
@@ -70,6 +73,7 @@
           f = document.createElement('iframe');
           f.className = 'redes__post-yt';
           f.allow = 'autoplay; encrypted-media';
+          f.referrerPolicy = 'strict-origin-when-cross-origin';   // o YouTube exige o endereço de origem
           f.setAttribute('tabindex', '-1');
           f.title = 'Vídeo VONDER';
           f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(ytId) + '?autoplay=1&mute=1&loop=1&playlist=' + encodeURIComponent(ytId) + '&controls=0&fs=0&disablekb=1&iv_load_policy=3&cc_load_policy=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1';

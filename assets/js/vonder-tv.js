@@ -35,7 +35,7 @@
 
   function abrir(secao, indice) {
     var v = (dados[secao] || [])[indice];
-    if (v) { v.vertical = (secao === "melhor" || secao === "shorts"); abrirJanela(v); }
+    if (v) { v.vertical = v.vertical || secao === "melhor" || secao === "shorts"; abrirJanela(v); }
   }
 
   /* ---------- monta cada área marcada com data-secao ---------- */
@@ -150,7 +150,7 @@
     var player = modal.querySelector('.tv-modal__player');
     player.classList.add('is-tocando');
     player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(atual.yt) +
-      '?autoplay=1&rel=0" title="' + esc(atual.titulo) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      '?autoplay=1&rel=0" referrerpolicy="strict-origin-when-cross-origin" title="' + esc(atual.titulo) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
   }
 
   function aviso(texto) {
@@ -238,6 +238,37 @@
     document.head.appendChild(s);
   }
 
+  /* ---------- página de busca (/vonder-tv-busca) ---------- */
+  function semAcento(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function buscaDeVideos() {
+    var campo = document.getElementById('tv-busca-campo');
+    if (!campo) return;
+    var grade = document.getElementById('tv-busca-grade'), total = document.getElementById('tv-busca-total');
+    fetch('/assets/dados/videos-busca.json').then(function (r) { return r.json(); }).then(function (lista) {
+      dados.busca = lista;
+      var cartoes = lista.map(function (v, i) {
+        var c = modelos.cartao(v);
+        c.dataset.secao = 'busca';
+        c.dataset.indice = i;
+        grade.appendChild(c);
+        return { el: c, termos: semAcento(v.termos) };
+      });
+      function filtrar() {
+        var palavras = semAcento(campo.value).split(/\s+/).filter(Boolean), n = 0;
+        cartoes.forEach(function (c) {
+          var ok = palavras.every(function (p) { return c.termos.indexOf(p) >= 0; });
+          c.el.hidden = !ok;
+          if (ok) n++;
+        });
+        total.textContent = n ? n + (n === 1 ? ' vídeo' : ' vídeos') : 'Nenhum vídeo encontrado.';
+        history.replaceState(null, '', campo.value ? '?q=' + encodeURIComponent(campo.value) : location.pathname);
+      }
+      campo.value = new URLSearchParams(location.search).get('q') || '';
+      campo.addEventListener('input', filtrar);
+      filtrar();
+    }).catch(function () { total.textContent = 'Não foi possível carregar os vídeos.'; });
+  }
+
   /* ---------- início ---------- */
   fetch('/assets/dados/vonder-tv.json')
     .then(function (r) { return r.json(); })
@@ -251,6 +282,7 @@
       leque(".tv-destaque__swiper");
       leque(".tv-animadas__swiper");
       reels();
+      buscaDeVideos();
     })
     .catch(function () { /* sem os dados a página mostra só os textos */ });
 })();

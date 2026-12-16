@@ -67,8 +67,8 @@
     { "titulo": "Microtrato Motocultivador a Gasolina MTV 775 - VONDER", "desc": "", "thumb": "/assets/vonder-tv/tut-microtrato-mtv775.jpg", "yt": "" }
   ],
   "animadas": [
-    { "titulo": "Esmerilhadeira EAV 650", "desc": "", "thumb": "/assets/vonder-tv/anim-esmerilhadeira.jpg", "yt": "i4V7ePMUWrk" },
-    { "titulo": "Roçadeira à Gasolina RGP 415E", "desc": "", "thumb": "/assets/vonder-tv/anim-rocadeira.jpg", "yt": "HknOLKbgoPQ" },
+    { "titulo": "Esmerilhadeira EAV 650", "desc": "", "thumb": "/assets/vonder-tv/anim-esmerilhadeira.jpg", "yt": "PJZDWG2bZEk", "vertical": true },
+    { "titulo": "Roçadeira à Gasolina RGP 415E", "desc": "", "thumb": "/assets/vonder-tv/anim-rocadeira.jpg", "yt": "W5k58NBG-Uo", "vertical": true },
     { "titulo": "Parafusadeira/Furadeira PFV 012", "desc": "", "thumb": "/assets/vonder-tv/anim-furadeira.jpg", "yt": "" }
   ]
 }

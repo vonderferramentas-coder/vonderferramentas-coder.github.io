@@ -73,3 +73,18 @@
 .ctl-estado[hidden] { display: none; }
 .ctl-card__img { max-width: none; }
 .ctl-btn:focus-visible, .ctl-ctrl__btn:focus-visible, .ctl-ctrl__catbtn:focus-visible { outline: 2px solid var(--cor-preto); outline-offset: 2px; }
+
+/* Campo para digitar a página */
+.ctl-ctrl__num { background: var(--cor-branco); border: 1px solid #ddd; border-radius: 8px; color: #222; font: italic 700 16px var(--fonte); height: 34px; padding: 0; text-align: center; width: 62px; }
+.ctl-ctrl__num:focus { outline: 2px solid var(--cor-preto); }
+/* Celular: três linhas fixas (encarte / navegação / zoom e tela cheia) */
+@media (max-width: 600px) {
+  .ctl-ctrl { gap: 8px; }
+  .ctl-ctrl__cat { order: -1; width: 100%; }
+  .ctl-ctrl__catbtn { width: 100%; }
+  .ctl-ctrl::after { content: ""; flex-basis: 100%; order: 1; }
+  .ctl-ctrl__btn[data-acao^="zoom"], .ctl-ctrl__btn[data-acao="tela"] { order: 2; }
+  .ctl-ctrl__btn { width: 44px; }
+  .ctl-ctrl__pag { min-width: 0; padding: 0 8px; }
+  .ctl-ctrl__num { width: 52px; }
+}

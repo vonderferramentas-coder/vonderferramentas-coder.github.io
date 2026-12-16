@@ -82,7 +82,8 @@
     var p = produto();
     if (!p) return carregando ? 'Carregando…' : 'Produto não encontrado';
     var base = nomeProduto(p), desc = porPrefixo(dados, 'Descri');
-    return desc && (base === formatarCodigo(p.codigoOvd) || (desc.length <= 200 && desc.toLowerCase().indexOf(String(base).toLowerCase()) === 0)) ? desc : base;
+    // nome só com a variação ("0,8 mm - VONDER/TMX") não diz o que é o produto: usa a descrição completa
+    return desc && (base === formatarCodigo(p.codigoOvd) || /^\d/.test(base) || (desc.length <= 200 && desc.toLowerCase().indexOf(String(base).toLowerCase()) === 0)) ? desc : base;
   }
   function imagens() { return ((dados && dados.imagens) || []).filter(function (i) { return i.imagem; }); }
   function foto3d() {
@@ -129,6 +130,116 @@
       });
     });
   }
+  /* ---------- Compartilhar e ficha técnica ---------- */
+  var ICONE_COMPARTILHAR = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 1 0-3-3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 1 0 0 6c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92"/></svg>';
+  function compartilhar(botao) {
+    if (navigator.share) { navigator.share({ title: document.title, url: location.href }).catch(function () {}); return; }
+    if (!navigator.clipboard) return;
+    var rotulo = botao.querySelector('span');
+    navigator.clipboard.writeText(location.href).then(function () {
+      rotulo.textContent = 'Link copiado';
+      botao.classList.add('is-copiado');
+      setTimeout(function () { rotulo.textContent = 'Compartilhar'; botao.classList.remove('is-copiado'); }, 2000);
+    }).catch(function () {});
+  }
+  // gera o PDF no próprio navegador e abre em nova guia
+  var bibliotecas;
+  function carregarPdf() {
+    function script(nome) {
+      return new Promise(function (ok, erro) {
+        var el = document.createElement('script');
+        el.src = '/assets/vendor/jspdf/' + nome;
+        el.onload = ok; el.onerror = erro;
+        document.head.appendChild(el);
+      });
+    }
+    bibliotecas = bibliotecas || script('jspdf.umd.min.js').then(function () { return script('jspdf.plugin.autotable.min.js'); })
+      .catch(function (e) { bibliotecas = null; throw e; });
+    return bibliotecas;
+  }
+  // imagem (foto ou logo SVG) para JPEG; sem a imagem, a ficha sai sem ela
+  function comoJpeg(src, fundo) {
+    return new Promise(function (ok) {
+      var img = new Image();
+      img.onload = function () {
+        var w = img.naturalWidth || 300, h = img.naturalHeight || 100, k = 900 / Math.max(w, h);
+        var c = document.createElement('canvas'), x = c.getContext('2d');
+        c.width = Math.round(w * k); c.height = Math.round(h * k);
+        x.fillStyle = fundo; x.fillRect(0, 0, c.width, c.height);
+        x.drawImage(img, 0, 0, c.width, c.height);
+        try { ok({ dados: c.toDataURL('image/jpeg', 0.9), prop: c.width / c.height }); } catch (e) { ok(null); }
+      };
+      img.onerror = function () { ok(null); };
+      img.src = src;
+    });
+  }
+  // a fonte padrão do PDF não tem estes sinais
+  function paraPdf(t) {
+    return String(t).replace(/≥/g, '>=').replace(/≤/g, '<=').replace(/Ω/g, 'ohm').replace(/[″]/g, '"').replace(/[′]/g, "'").replace(/−/g, '-');
+  }
+  function abrirFicha() {
+    var guia = window.open('', '_blank'); // aberta já no clique, senão o navegador bloqueia
+    var p = produto(), cod = formatarCodigo(p ? p.codigoOvd : codigo), foto = fotos()[0];
+    var embalagem = porPrefixo(dados, 'Embalagem').replace(/ e 1 trena de 5 m(?=\.)/, '');
+    var atributos = ((dados && (dados.detalhesTecnicos || dados.atributos)) || []).filter(function (a) { return a.nome && limpar(a.valor) && !/^(Aplicações|Destaques)/.test(a.nome); });
+    carregarPdf().then(function () {
+      return Promise.all([comoJpeg('/assets/external/c9803a6eee-camada-1-1.svg', '#f5be00'), foto ? comoJpeg(foto.src.replace(/^https?:\/\/10\.1\.12\.100\/imagens\/Produtos\/Imagens\//, '/imagens-produto/'), '#fff') : null]);
+    }).then(function (imgs) {
+      var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), M = 14, L = 182, y = M;
+      doc.setProperties({ title: 'Ficha técnica ' + cod });
+      function texto(t, tam, estilo, depois, cinza) {
+        doc.setFont('helvetica', estilo || 'normal'); doc.setFontSize(tam); doc.setTextColor(cinza || 0);
+        var alt = tam * 0.45;
+        doc.splitTextToSize(paraPdf(t), L).forEach(function (linha) {
+          if (y + alt > 283) { doc.addPage(); y = M; }
+          doc.text(linha, M, y + alt * 0.75); y += alt;
+        });
+        y += depois;
+      }
+      function titulo(t) {
+        if (y > 260) { doc.addPage(); y = M; }
+        y += 3; texto(t, 13, 'bold', 1);
+        doc.setDrawColor(245, 190, 0); doc.setLineWidth(0.6); doc.line(M, y, M + L, y); y += 3;
+      }
+      doc.setFillColor(245, 190, 0); doc.rect(M, y, L, 14, 'F');
+      if (imgs[0]) doc.addImage(imgs[0].dados, 'JPEG', M + 4, y + 3, 8 * imgs[0].prop, 8);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text('Ficha técnica do produto', M + L - 4, y + 8.5, { align: 'right' });
+      y += 19;
+      texto(nome(), 17, 'bold', 2);
+      texto('Código: ' + cod, 11, 'normal', 4, 90);
+      if (imgs[1]) {
+        var h = Math.min(75, L / imgs[1].prop), w = h * imgs[1].prop;
+        doc.addImage(imgs[1].dados, 'JPEG', M + (L - w) / 2, y, w, h); y += h + 5;
+      }
+      descricao().forEach(function (t) { texto(t, 11, 'normal', 3); });
+      if (embalagem) { titulo('Conteúdo da embalagem'); texto(embalagem, 11, 'normal', 3); }
+      if (atributos.length) {
+        titulo('Detalhes técnicos');
+        doc.autoTable({
+          startY: y, margin: M, theme: 'striped', rowPageBreak: 'avoid',
+          styles: { fontSize: 10, textColor: 0 }, columnStyles: { 0: { fontStyle: 'bold', cellWidth: 70 } },
+          body: atributos.map(function (a) { return [paraPdf(String(a.nome).trim()), paraPdf(limpar(a.valor))]; })
+        });
+        y = doc.lastAutoTable.finalY + 6;
+      }
+      texto(location.href, 9, 'normal', 0, 120);
+      var url = URL.createObjectURL(doc.output('blob'));
+      if (guia) guia.location.href = url; else location.href = url;
+    }).catch(function () {
+      if (guia) guia.close();
+      alert('Não foi possível gerar a ficha técnica. Tente novamente.');
+    });
+  }
+  $('prd-info').addEventListener('click', function (e) {
+    var b = e.target.closest('.prd-partilhar');
+    if (!b) return;
+    compartilhar(b);
+  });
+
+  $('prd-acordeao').addEventListener('click', function (e) {
+    if (e.target.closest('.vnd-arq__ficha')) abrirFicha();
+  });
+
   function desenharInfo() {
     var n = nome(), p = produto(), lista = descricao(), LIM = 650;
     var longo = lista.reduce(function (a, t) { return a + t.length; }, 0) > LIM;
@@ -144,10 +255,13 @@
         return acc;
       }, []);
     }
-    var h = '<h1 class="prd-info__nome">' + esc(n) + '</h1><div class="prd-info__codigo">Código: ' + esc(formatarCodigo(p ? p.codigoOvd : codigo)) + '</div>';
+    var h = '<h1 class="prd-info__nome">' + esc(n) + '</h1><div class="prd-info__codigo">Código: ' + esc(formatarCodigo(p ? p.codigoOvd : codigo)) + '<button type="button" class="prd-partilhar" title="Compartilhar">' + ICONE_COMPARTILHAR + '<span aria-live="polite">Compartilhar</span></button></div>';
     h += partes.map(function (t) { return '<p class="prd-info__texto">' + esc(t) + '</p>'; }).join('');
     if (longo) h += '<button type="button" class="prd-info__mais">' + (descAberta ? 'Ler menos' : 'Ler mais') + '</button>';
+    var comparavel = detalhe(dados, 'Tipo de motor da lavadora de alta pressão') && detalhe(dados, 'Linha');
     $('prd-info').innerHTML = h;
+    if (comparavel) ligarComparacao();
+    else if (detalhe(dados, 'Capacidade do mandril')) conferirBateria();
     var mais = $('prd-info').querySelector('.prd-info__mais');
     if (mais) mais.addEventListener('click', function () { descAberta = !descAberta; desenharInfo(); });
     document.title = n + ' (' + formatarCodigo(p ? p.codigoOvd : codigo) + ') – VONDER';
@@ -193,6 +307,46 @@
   });
   $('prd-foto').addEventListener('mouseleave', function (e) { e.currentTarget.classList.remove('vnd-zoom'); });
 
+  /* ---------- Comparação com outros modelos (lavadoras); os dados só são buscados quando a seção se aproxima ---------- */
+  // comparação e Mídia Enriquecida estão em estudo: só aparecem na cópia da página, em /previa-produto/<código>
+  var EM_ESTUDO = /^\/previa-produto\//.test(location.pathname);
+  var comparacaoLigada = false, bateriaConferida = false;
+  // furadeiras a bateria: o produto não informa a categoria, então confere se o código está na lista dela
+  function conferirBateria() {
+    if (!EM_ESTUDO || bateriaConferida) return;
+    bateriaConferida = true;
+    (function pagina(n) {
+      fetch('/api/produto/lista?idioma=ptBr&tipoOrdenacao=alfAsc&pagina=' + n + '&' + window.VonderCategorias.bateria).then(function (r) { return r.json(); }).then(function (j) {
+        if ((j.data || []).some(function (p) { return p.codigoOvd === codigo; })) {
+          var secao = $('prd-sec-comparar');
+          secao.querySelector('.prd-sub').innerHTML = 'Escolha os modelos que<br>quer ver lado a lado.';
+          ligarComparacao('bateria');
+        } else if (j.paginacao && j.paginacao.temProxima) pagina(n + 1);
+      }).catch(function () {});
+    })(0);
+  }
+  function ligarComparacao(tipo) {
+    if (!EM_ESTUDO || comparacaoLigada) return;
+    comparacaoLigada = true;
+    var secao = $('prd-sec-comparar');
+    secao.hidden = false;
+    var olho = new IntersectionObserver(function (vistos) {
+      if (!vistos[0].isIntersecting) return;
+      olho.disconnect();
+      window.VonderComparar(codigo, tipo);
+    }, { rootMargin: '600px' });
+    olho.observe(secao);
+  }
+
+  /* ---------- Mídia enriquecida em HTML própria do produto (assets/midia/<código>.html) ----------
+     Quando existe, ocupa a seção "Mídia enriquecida" no lugar dos vídeos. */
+  var midiaRica = '';
+  if (EM_ESTUDO && /^\d+$/.test(codigo)) fetch('/assets/midia/' + codigo + '.html').then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+    if (html.indexOf('class="mev"') < 0) return;
+    midiaRica = html;
+    desenharAbas();
+  }).catch(function () {});
+
   /* ---------- Fichas ---------- */
   var ROTULOS = [
     { label: 'Conteúdo da embalagem', icone: '/assets/produto/exp-1.svg' },
@@ -205,6 +359,8 @@
   function conteudoFicha() {
     if (!dados) return null;
     var embalagem = porPrefixo(dados, 'Embalagem');
+    // O cadastro cita uma trena que não vem no kit (6001200238). Remover quando o cadastro for corrigido.
+    if (embalagem) embalagem = embalagem.replace(/ e 1 trena de 5 m(?=\.)/, '');
     var atributos = (dados.detalhesTecnicos || dados.atributos || []).filter(function (a) { return a.nome && limpar(a.valor); });
     var arquivos = (dados.arquivos || []).filter(function (i) { return i.arquivo; });
     var midias = dados.midiasEnrriquecidas || dados.midias || [];
@@ -216,9 +372,9 @@
     var r = {};
     r['Conteúdo da embalagem'] = cartaoHtml(esc(embalagem || 'Sem informações sobre o conteúdo da embalagem.'));
     r['Detalhes técnicos'] = atributos.length ? '<div class="vnd-ficha-colunas">' + atributos.map(function (a) { return '<div class="vnd-ficha-cartao"><strong>' + esc(String(a.nome).trim()) + ':</strong> ' + esc(limpar(a.valor)) + '</div>'; }).join('') + '</div>' : cartaoHtml('Sem detalhes técnicos.');
-    r['Arquivos para download'] = arquivos.length ? '<div class="vnd-arq">' + arquivos.map(function (i) {
+    r['Arquivos para download'] = '<div class="vnd-arq"><button type="button" class="vnd-arq__item vnd-arq__ficha"><img src="/assets/icons/arquivo-pdf.svg" alt="" width="64" height="72"><span>Ficha técnica</span></button>' + arquivos.map(function (i) {
       return '<a class="vnd-arq__item" href="' + esc(i.arquivo) + '" target="_blank" rel="noreferrer"><img src="/assets/icons/arquivo-' + tipoArquivo(i.arquivo) + '.svg" alt="" width="64" height="72"><span>' + esc(i.tipo || i.arquivo.split('/').pop()) + '</span></a>';
-    }).join('') + '</div>' : cartaoHtml('Nenhum arquivo disponível.');
+    }).join('') + '</div>';
     r['Conteúdo para web'] = cartaoHtml(web.length ? web.join('') : 'Nenhum conteúdo disponível.');
     return r;
   }
@@ -258,13 +414,20 @@
     var f3 = foto3d();
     abasAtuais = [{ id: 'car', rotulo: 'Características do produto', sec: 'prd-sec-car' }];
     if (f3) abasAtuais.push({ id: '360', rotulo: 'Ferramenta 360°', sec: 'prd-sec-360' });
-    if (midias.length) abasAtuais.push({ id: 'midia', rotulo: 'Mídia enriquecida', sec: 'prd-sec-midia' });
+    var temMidia = midiaRica || midias.length;
+    if (temMidia) abasAtuais.push({ id: 'midia', rotulo: 'Mídia enriquecida', sec: 'prd-sec-midia' });
     $('prd-sec-360').hidden = !f3;
-    $('prd-sec-midia').hidden = !midias.length;
+    $('prd-sec-midia').hidden = !temMidia;
     var barra = $('prd-abas');
     barra.hidden = abasAtuais.length < 2;
     barra.innerHTML = abasAtuais.map(function (a, k) { return '<button type="button" class="prd-aba" role="tab" data-aba="' + a.id + '" aria-selected="' + (k === 0) + '">' + esc(a.rotulo) + '</button>'; }).join('');
-    $('prd-midias').innerHTML = midias.filter(function (m, i, arr) {
+    var caixa = $('prd-midias');
+    caixa.classList.toggle('is-rica', !!midiaRica);
+    if (midiaRica) {
+      caixa.setAttribute('data-mp-ignorar', '');
+      caixa.innerHTML = midiaRica;
+      $('prd-sec-midia').querySelector('.prd-sub').textContent = 'Conheça o produto em detalhes';
+    } else caixa.innerHTML = midias.filter(function (m, i, arr) {
       var k = idYoutube(m.arquivo) || m.arquivo;
       return arr.findIndex(function (x) { return (idYoutube(x.arquivo) || x.arquivo) === k; }) === i;
     }).map(function (m) {

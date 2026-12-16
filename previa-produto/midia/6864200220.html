@@ -3,10 +3,10 @@
 <!-- Mídia enriquecida: LAV 2000, 220 V (código 6864200220). Mesmo conteúdo e mesmas imagens da versão 127 V
      (pasta /previa-midia/6864200127/); mudam a pressão máxima e a tensão. Alterou uma? Altere a outra. HTML e CSS apenas, sem scripts.
      Textos e números vêm do cadastro do produto; os títulos são novos e aguardam aprovação.
-     Fontes: só Swis721 Cn BT Roman (textos) e Cn BT Bold Italic (títulos, números e destaques), da instalação do computador (nenhum arquivo de fonte vai junto). -->
+     Fontes: só Swis721 Cn BT Roman (textos) e Cn BT Bold Italic (títulos, números e destaques), da instalação do computador ou, se não houver, dos arquivos em assets/fonts (WOFF2, licença web confirmada). -->
 <style>
-  @font-face { font-family: "VonderSwiss"; font-weight: 400; src: local("Swis721 Cn BT Roman"), local("Swiss721BT-RomanCondensed"); }
-  @font-face { font-family: "VonderSwissTitulo"; font-weight: 700; font-style: italic; src: local("Swis721 Cn BT Bold Italic"), local("Swiss721BT-BoldCondensedItalic"); }
+  @font-face { font-family: "VonderSwiss"; font-weight: 400; src: local("Swis721 Cn BT Roman"), local("Swiss721BT-RomanCondensed"), url("/assets/fonts/swiss721-cn-roman.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "VonderSwissTitulo"; font-weight: 700; font-style: italic; src: local("Swis721 Cn BT Bold Italic"), local("Swiss721BT-BoldCondensedItalic"), url("/assets/fonts/swiss721-cn-bolditalic.woff2") format("woff2"); font-display: swap; }
   .mev { color: #0e0e0e; display: flex; flex-direction: column; font-family: "VonderSwiss", "Roboto Condensed", Arial, sans-serif; font-weight: 400; letter-spacing: -0.01em; line-height: 1.45; margin: 0 auto; max-width: 1200px; gap: 24px; width: 100%; }
   .mev *, .mev *::before { box-sizing: border-box; margin: 0; padding: 0; }
   .mev img { display: block; height: auto; max-width: 100%; }

@@ -64,14 +64,14 @@
 .trab-time { align-items: center; display: flex; flex-direction: column; gap: 10px; max-width: 1248px; width: 100%; }
 .trab-time .trab__titulo { text-align: center; }
 .trab-abas { align-items: stretch; display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; width: 100%; }
-.trab-aba { align-items: stretch; background-color: var(--cor-cinza-cartao); border: 0; border-radius: 15px; box-sizing: border-box; cursor: pointer; display: flex; flex: 1 1 360px; gap: 16px; max-width: 405px; min-width: 280px; overflow: hidden; padding: 24px 0 0 28px; text-align: left; transition: background-color 0.25s ease; }
+.trab-aba { align-items: stretch; background-color: var(--cor-cinza-cartao); border: 0; border-radius: 15px; box-sizing: border-box; cursor: pointer; display: flex; flex: 1 1 360px; gap: 16px; max-width: 430px; min-width: 280px; overflow: hidden; padding: 24px 0 0 28px; text-align: left; transition: background-color 0.25s ease; }
 .trab-aba:hover, .trab-aba.is-ativa { background-color: var(--cor-amarelo); }
 .trab-aba:focus-visible { outline: 2px solid var(--cor-preto); outline-offset: 3px; }
-.trab-aba__texto { align-self: center; display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 8px 0 24px; }
+.trab-aba__texto { align-self: flex-start; display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 8px 0 24px; }
 .trab-aba__titulo { color: var(--cor-preto); font-family: var(--fonte); font-size: 22px; font-style: italic; font-weight: 700; line-height: 1.15; }
 .trab-aba__titulo span { font-size: 25px; }
 .trab-aba__desc { color: var(--cor-preto); font-family: var(--fonte); font-size: 17px; font-weight: 300; line-height: 1.4; }
-.trab-aba img { align-self: flex-end; flex-shrink: 0; height: auto; object-fit: contain; width: 150px; }
+.trab-aba img { align-self: flex-end; flex-shrink: 0; height: auto; margin-left: -12px; object-fit: contain; width: 200px; }
 
 /* ---- Painéis das abas ---- */
 .trab-painel { align-items: center; display: flex; flex-direction: column; gap: 40px; max-width: 1228px; width: 100%; }
@@ -211,7 +211,7 @@
   .trab-painel__chamada strong { font-size: 52px; }
   .trab-painel__chamada--longa strong { font-size: clamp(32px, 11.5vw, 52px); }
   .trab-aba { padding-left: min(28px, 6vw); }
-  .trab-aba img { flex-shrink: 1; min-width: 70px; width: min(150px, 34vw); }
+  .trab-aba img { flex-shrink: 1; min-width: 90px; width: min(180px, 42vw); }
   .trab-aba__titulo span { font-size: min(25px, 6.4vw); }
   .trab-painel__fotos { width: 280px; }
   .trab-painel__cartao { padding: 32px 20px; }
