@@ -136,9 +136,10 @@
 .con-vitrine__seta:hover { opacity: 0.7; }
 .con-vitrine__seta--esq { left: max(8px, calc(50% - 670px)); }
 .con-vitrine__seta--dir { right: max(8px, calc(50% - 670px)); }
+.con-vitrine__seta { display: none; } /* setas ocultas; apague esta linha para voltar */
 
 /* ---- Prêmios (mesmo módulo dos Lançamentos da Home) ---- */
-.con-premios { align-items: center; box-sizing: border-box; display: flex; min-height: 449px; overflow: hidden; position: relative; width: 100%; }
+.con-premios { align-items: center; box-sizing: border-box; display: flex; margin-block: 48px; min-height: 449px; overflow: hidden; position: relative; width: 100%; }
 .con-premios__texto { align-items: flex-start; display: flex; flex-direction: column; flex-shrink: 0; gap: 24px; margin-left: max(24px, calc(50% - 622px)); max-width: 100%; pointer-events: none; width: 425px; }
 .con-premios__titulo { color: var(--cor-preto); font-family: var(--fonte); font-size: 45px; font-style: italic; font-weight: 700; line-height: normal; margin: 0; }
 .con-premios__sub { color: var(--cor-cinza-texto); font-family: var(--fonte); font-size: 24px; font-weight: 300; line-height: normal; margin: 0; max-width: 100%; width: 400px; }
@@ -219,7 +220,7 @@
   .con { gap: 48px; }
   .con-hero { height: auto; min-height: 480px; padding-bottom: 60px; padding-top: 40px; }
   .con-hero__titulo { font-size: 46px; }
-  .con-premios { align-items: stretch; flex-direction: column; gap: 28px; min-height: auto; }
+  .con-premios { align-items: stretch; flex-direction: column; gap: 28px; margin-block: 0; min-height: auto; }
   .con-premios__texto { box-sizing: border-box; margin-left: 0; padding: 0 24px; width: 100%; }
   .con-premios__viewport { padding: 4px 4px 8px; position: static; width: 100%; }
   .con-fotos { --card: 380px; }
